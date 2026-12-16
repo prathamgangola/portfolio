@@ -39,7 +39,7 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
-  --space-10: clamp(6rem, 4rem + 8vw, 11rem);
+  --space-10: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
 
   /* Layout */
   --gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);

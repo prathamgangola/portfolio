@@ -11,8 +11,7 @@ export const profile = {
   location: 'Noida, India',
   timezone: 'Asia/Kolkata',
   email: 'prathamgangola121@gmail.com',
-  // The CV links LinkedIn without printing the URL — replace with the real profile URL.
-  linkedin: 'https://www.linkedin.com/',
+  linkedin: 'https://www.linkedin.com/in/pratham-gangola-3ba16a219',
   available: true,
   headline: ['Engineering', 'enterprise systems', 'that quietly', 'just work.'],
   intro:
@@ -33,13 +32,6 @@ export const experience = [
     location: 'Noida, Uttar Pradesh',
     summary:
       'Building core platform capabilities for an enterprise cybersecurity management product.',
-    points: [
-      'Designed unique license-key generation for client-specific product licensing.',
-      'Enforced license expiry, active status and maximum-user limits per client.',
-      'Built an AI chatbot embedded in the dashboard builder to guide dashboard creation.',
-      'Shipped multiple dynamic dashboard-builder features — widgets, personas, user-specific views.',
-      'Managed MongoDB data correction and consistency for newly released features.',
-    ],
   },
   {
     company: 'Newgen Software',
@@ -48,14 +40,7 @@ export const experience = [
     location: 'Noida, Uttar Pradesh',
     summary:
       'Full-stack delivery on Newgen’s low-code platform for banking and lending clients.',
-    points: [
-      'Redesigned existing forms into streamlined, user-friendly workflows.',
-      'Implemented and tested JavaScript validation rules to protect data integrity.',
-      'Built with Java, JavaScript and SQL — complex stored procedures, transformation scripts, query tuning.',
-      'Took features from requirement analysis through UAT, SIT and production deployment.',
-      'Documented every change for long-term maintainability and team knowledge sharing.',
-      'Recipient of the Pinnacle Performance Award for dedication and effective issue management.',
-    ],
+    note: 'Pinnacle Performance Award — for dedication and effective issue management.',
   },
 ]
 

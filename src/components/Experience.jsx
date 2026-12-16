@@ -1,31 +1,45 @@
-import { experience } from '../data/profile'
+import { experience, projects } from '../data/profile'
 import SectionHeader from './SectionHeader'
 import Reveal from './Reveal'
 
+/** Career timeline: one card per employer, linking out to the projects shipped there. */
 export default function Experience() {
   return (
     <section className="section container" id="experience">
       <SectionHeader index="02" label="Experience" aside="2023 — Now" />
 
       <ol className="exp">
-        {experience.map((job, i) => (
-          <Reveal as="li" className="exp__item grid" key={job.company} delay={i * 60}>
-            <div className="exp__when mono muted">
-              <span>{job.period}</span>
-              <span>{job.location}</span>
-            </div>
-            <div className="exp__head">
+        {experience.map((job, i) => {
+          const shipped = projects.filter((p) => p.org === job.company)
+          return (
+            <Reveal as="li" className="exp__item" key={job.company} delay={i * 80}>
+              <span className="exp__dot" aria-hidden="true" />
+              <div className="exp__meta mono muted">
+                <span>{job.period}</span>
+                <span>{job.location}</span>
+              </div>
               <h3 className="display exp__company">{job.company}</h3>
               <p className="serif-italic exp__role">{job.role}</p>
-            </div>
-            <div className="exp__body">
-              <p className="body-l">{job.summary}</p>
-              <ul className="ticks">
-                {job.points.map((pt) => <li key={pt}>{pt}</li>)}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
+              <p className="exp__summary">{job.summary}</p>
+
+              <div className="exp__projects">
+                <span className="mono muted exp__label">Worked on</span>
+                <ul>
+                  {shipped.map((p) => (
+                    <li key={p.id}>
+                      <a href="#work" className="exp__link">
+                        <span className="mono exp__id">{p.id}</span>
+                        <span>{p.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {job.note && <p className="mono exp__note">★ {job.note}</p>}
+            </Reveal>
+          )
+        })}
       </ol>
     </section>
   )
