@@ -1,0 +1,122 @@
+# Architecture
+
+A single-page React portfolio for **Pratham Singh Gangola**, built with Vite. It has no backend, no router and no runtime dependencies beyond React. Every word on the site comes from one data file.
+
+## Stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Build | Vite 8 | Instant dev server, static `dist/` output that deploys anywhere |
+| UI | React 19 (function components + hooks) | Component model, no extra state library needed |
+| Styling | Plain CSS + CSS custom properties | Tokens live in one file; no build-time CSS tooling to maintain |
+| Motion | CSS transitions/keyframes + `IntersectionObserver` | Editorial motion without shipping GSAP / Framer Motion |
+| Fonts | Google Fonts: Inter Tight, Instrument Serif, JetBrains Mono | See `DesignSystem.md` |
+| Lint | oxlint (from the Vite template) | Fast, zero-config |
+
+## Folder structure
+
+```
+portfolio/
+├── index.html                # <head>: meta, fonts, title
+├── public/favicon.svg        # "pg" monogram
+├── src/
+│   ├── main.jsx              # Entry: imports tokens.css → index.css → <App/>
+│   ├── App.jsx               # Page composition (section order)
+│   ├── index.css             # All component + layout styles, grouped by section
+│   ├── styles/
+│   │   └── tokens.css        # Design tokens (color, type, spacing, motion)
+│   ├── data/
+│   │   └── profile.js        # ⭐ Content source of truth (from the CV)
+│   ├── hooks/
+│   │   ├── useReveal.js          # Reveals content once on scroll (IntersectionObserver)
+│   │   ├── useLocalTime.js       # Live IST clock (Intl.DateTimeFormat)
+│   │   └── useScrollProgress.js  # rAF-throttled scroll progress + "scrolled" flag
+│   └── components/
+│       ├── Nav.jsx           # Fixed header, live clock, roll-links, mobile sheet, progress bar
+│       ├── Hero.jsx          # Masked line-by-line headline, intro, scroll cue
+│       ├── Marquee.jsx       # Infinite capabilities ticker
+│       ├── About.jsx         # Statement copy + stat row
+│       ├── Experience.jsx    # Role list (HCLTech, Newgen)
+│       ├── Work.jsx          # Indexed project accordion (6 projects)
+│       ├── Recognition.jsx   # Awards + certifications table (ink section)
+│       ├── Contact.jsx       # CTA, copy-email, meta grid, giant wordmark, legal
+│       ├── SectionHeader.jsx # "(01)  About ........ Index / Profile" hairline row
+│       └── Reveal.jsx        # Polymorphic wrapper that applies useReveal
+├── Architecture.md
+└── DesignSystem.md
+```
+
+## Page composition
+
+```
+<App>
+ ├─ skip-link
+ ├─ <Nav/>                fixed, z-50
+ ├─ <main>
+ │   ├─ <Hero/>           #top          paper
+ │   ├─ <Marquee/>                      paper, hairline top/bottom
+ │   ├─ <About/>          #about   (01) paper
+ │   ├─ <Experience/>     #experience (02)
+ │   ├─ <Work/>           #work    (03)
+ │   └─ <Recognition/>    #recognition (04) ink
+ └─ <Contact/>            #contact (05) ink, <footer>
+```
+
+Navigation uses native anchor links. `scroll-behavior: smooth` and `scroll-padding-top: var(--nav-h)` handle smooth scrolling and the fixed-header offset, so no router or JS scroll library is needed.
+
+## Data flow
+
+```
+data/profile.js  ──import──▶  components  ──render──▶  DOM
+     (static)                (no props drilling beyond 1 level)
+```
+
+- `profile.js` exports `profile`, `capabilities`, `experience`, `projects`, `recognition`, `education`.
+- Components import exactly the slice they render. To change any copy, edit only this file.
+- No global state. Local UI state:
+  - `Nav`: `open` (mobile menu)
+  - `Work`: `openId` (which project row is expanded; the first is open by default)
+  - `Contact`: `copied` (clipboard feedback)
+
+## Key behaviours
+
+| Behaviour | Implementation |
+|---|---|
+| Scroll reveal | `useReveal` → `IntersectionObserver` (fires once, then disconnects) → `.reveal.is-visible`. Stagger comes from the `--reveal-delay` CSS var set by `<Reveal delay>`. |
+| Hero headline | Each line sits in an `overflow:hidden` mask; a CSS `rise` keyframe uses `--i` to stagger. The `<h1>` has a full `aria-label`, and the line spans are `aria-hidden`. |
+| Accordion | `grid-template-rows: 0fr → 1fr` transition (animates to auto height, no JS measuring). The button has `aria-expanded`/`aria-controls`, and the panel has `role="region"`. |
+| Marquee | The list is duplicated and the track is translated by `-50%` in a linear infinite loop. It pauses on hover. Screen readers get one `aria-label` with the full list. |
+| Scroll progress | rAF-throttled passive scroll listener → `transform: scaleX()` on a 1px bar (compositor-only). |
+| Live clock | `Intl.DateTimeFormat` with `timeZone: 'Asia/Kolkata'`, ticking every 15s. |
+| Copy email | `navigator.clipboard.writeText`, falling back to `mailto:` if the clipboard API fails. |
+
+## Accessibility
+
+- Skip link, visible `:focus-visible` ring (accent), semantic landmarks (`header`, `nav`, `main`, `section`, `footer`, `dl`, `ol`).
+- `prefers-reduced-motion`: reveals render visible immediately, and animations and transitions are reduced to ~0ms. The marquee stops.
+- Text contrast: ink `#141414` on paper `#f1eee8` ≈ 16:1. Muted `#8a867f` is used only for small meta labels, never for body copy.
+
+## Performance
+
+- About 74 kB gzipped JS (almost entirely React), about 4 kB gzipped CSS, and no images.
+- Animations touch only `transform`/`opacity`, except the accordion's `grid-template-rows`.
+- Fonts load with `display=swap` and `preconnect`.
+
+## Scripts
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # → dist/
+npm run preview   # serve dist/ locally
+```
+
+## Deploying
+
+`dist/` is plain static files. Drop it on Vercel, Netlify, Cloudflare Pages or GitHub Pages. For GitHub Pages under a sub-path, set `base: '/<repo>/'` in `vite.config.js`.
+
+## Extending
+
+- **New section:** add data to `profile.js`, create `components/X.jsx` using `<SectionHeader index="0n">` + `<Reveal>`, mount it in `App.jsx`, and add a link in `Nav.jsx`'s `links` array.
+- **Project images:** add `image` to a project in `profile.js`, put the file in `public/work/`, and render it inside `.work__lede`.
+- **Dark mode:** every section already inherits from tokens. Add a `[data-theme="dark"]` block to `tokens.css` that swaps `--paper`/`--ink`.
