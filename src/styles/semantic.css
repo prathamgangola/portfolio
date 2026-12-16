@@ -57,7 +57,7 @@
   --chrome-theme-color: var(--color-neutral-1000);
 }
 
-/* Always-dark ground (Recognition, Contact). Re-maps the roles so the same
+/* Always-dark ground (Contact). Re-maps the roles so the same
    component CSS reads correctly on both grounds, in either theme. */
 .section--ink {
   --surface-1: var(--surface-dark);

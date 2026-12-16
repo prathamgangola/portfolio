@@ -14,13 +14,13 @@ The look draws on the shared sensibility of the four references: **indisea.com**
 | Hairline grids and quiet structure | 1px rules at 14% / 60% ink (`--border-subtle` / `--border-strong`); 12-column grid |
 | Restrained, warm palette | Off-white paper, near-black ink, a single orange accent |
 | Studio details | Live local-time clock, "open to conversations" status dot, giant footer wordmark |
-| Smooth, editorial motion | Masked line reveals, fade-up on scroll, marquee, roll-over links |
+| Smooth, editorial motion | Masked line reveals, fade-up on scroll, roll-over links |
 
 **Principles**
 1. **Type does the work.** No stock imagery and no icons beyond arrows. Hierarchy comes from scale contrast.
 2. **One accent, used sparingly.** Orange marks the single most important thing in view: the hero's last line, the open project, the primary CTA.
 3. **Structure is visible but quiet.** Hairlines and mono labels give a sense of a system without boxes or cards.
-4. **Motion has a purpose.** Things enter once, slowly, and then stay still. Nothing loops except the marquee and the status dot.
+4. **Motion has a purpose.** Things enter once, slowly, and then stay still. Nothing loops except the status dot.
 
 ---
 
@@ -199,9 +199,6 @@ Fixed, 64px tall, transparent at the top. After 40px of scroll it becomes a tran
 ### Hero
 A mono meta bar with a hairline, then a four-line headline. Each line is masked and rises in with a stagger. Lines alternate grotesk and italic serif with offset indents. The final line is right-aligned and set in the accent. The foot holds a lede on the left and a circular ↓ scroll cue on the right.
 
-### Marquee
-Hairline top and bottom, a 48s linear loop, and a `✳` accent separator. Every third item is in italic serif. It pauses on hover.
-
 ### Stat
 Mono label on top, huge display figure at the bottom, vertical hairline dividers.
 
@@ -213,9 +210,6 @@ Each item has a mono `→` bullet in the accent and soft-ink text.
 
 ### Tag
 Pill, 1px `--tag-default-border` border, 11px mono.
-
-### Table row (Recognition)
-Grid: `year · title · org · note`. On hover the row indents by 12px and the year turns accent.
 
 ### Pill button
 Primary: accent background, white text, lifts 2px on hover. Ghost: hairline border, fills with paper on hover.

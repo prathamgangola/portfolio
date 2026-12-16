@@ -347,7 +347,7 @@ ul, ol { list-style: none; }
 }
 
 /* ==========================================================================
-   Ink sections (Recognition + Contact)
+   Ink section (Contact)
    ========================================================================== */
 .section--ink {
   /* role remapping for the ink ground lives in semantic.css */

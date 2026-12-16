@@ -1,6 +1,6 @@
 # Architecture
 
-A single-page React portfolio for **Pratham Singh Gangola**, built with Vite. It has no backend, no router and no runtime dependencies beyond React. Every word on the site comes from one data file.
+A single-page React portfolio for **Pratham Singh Gangola**, built with Vite. It has no backend and no router. Its runtime dependencies are React, plus Radix/shadcn and Tailwind, which are used only inside the lazy-loaded prototypes. Every word on the site comes from one data file.
 
 ## Stack
 
@@ -52,15 +52,14 @@ portfolio/
 │       ├── Nav.jsx           # Fixed header, live clock, roll-links, mobile sheet, progress bar
 │       ├── ThemeToggle.jsx   # Light/dark switch; circle-mask reveal via View Transitions (instant fallback)
 │       ├── Hero.jsx          # Masked line-by-line headline, intro, scroll cue
-│       ├── Marquee.jsx       # Infinite capabilities ticker
 │       ├── About.jsx         # Statement copy + stat row
 │       ├── Experience.jsx    # Role list (HCLTech, Newgen)
-│       ├── Work.jsx          # Indexed project accordion (6 projects)
-│       ├── Recognition.jsx   # Awards + certifications table (ink section)
+│       ├── Work.jsx          # Indexed project accordion (4 projects)
 │       ├── Contact.jsx       # CTA, copy-email, meta grid, giant wordmark, legal
 │       └── Reveal.jsx        # Polymorphic wrapper that applies useReveal
 ├── Architecture.md
-└── DesignSystem.md
+├── DesignSystem.md
+└── SystemDesign.md           # System-level view: goals, flows, decisions, trade-offs, risks
 ```
 
 ## Page composition
@@ -71,12 +70,10 @@ portfolio/
  ├─ <Nav/>                fixed, z-50
  ├─ <main>
  │   ├─ <Hero/>           #top          paper
- │   ├─ <Marquee/>                      paper, hairline top/bottom
- │   ├─ <About/>          #about   (01) paper
- │   ├─ <Experience/>     #experience (02)
- │   ├─ <Work/>           #work    (03)
- │   └─ <Recognition/>    #recognition (04) ink
- └─ <Contact/>            #contact (05) ink, <footer>
+ │   ├─ <About/>          #about        paper
+ │   ├─ <Experience/>     #experience
+ │   └─ <Work/>           #work
+ └─ <Contact/>            #contact      ink, <footer>
 ```
 
 Navigation uses native anchor links. `scroll-behavior: smooth` and `scroll-padding-top: var(--nav-h)` handle smooth scrolling and the fixed-header offset, so no router or JS scroll library is needed.
@@ -88,7 +85,7 @@ data/profile.js  ──import──▶  components  ──render──▶  DOM
      (static)                (no props drilling beyond 1 level)
 ```
 
-- `profile.js` exports `profile`, `capabilities`, `experience`, `projects`, `recognition`, `education`.
+- `profile.js` exports `YEAR`, `profile`, `stack`, `experience`, `projects`, `education`.
 - Components import exactly the slice they render. To change any copy, edit only this file.
 - No global state. Local UI state:
   - `Nav`: `open` (mobile menu)
@@ -102,7 +99,6 @@ data/profile.js  ──import──▶  components  ──render──▶  DOM
 | Scroll reveal | `useReveal` → `IntersectionObserver` (fires once, then disconnects) → `.reveal.is-visible`. Stagger comes from the `--reveal-delay` CSS var set by `<Reveal delay>`. |
 | Hero headline | Each line sits in an `overflow:hidden` mask; a CSS `rise` keyframe uses `--i` to stagger. The `<h1>` has a full `aria-label`, and the line spans are `aria-hidden`. |
 | Accordion | `grid-template-rows: 0fr → 1fr` transition (animates to auto height, no JS measuring). The button has `aria-expanded`/`aria-controls`, and the panel has `role="region"`. |
-| Marquee | The list is duplicated and the track is translated by `-50%` in a linear infinite loop. It pauses on hover. Screen readers get one `aria-label` with the full list. |
 | Scroll progress | rAF-throttled passive scroll listener → `transform: scaleX()` on a 1px bar (compositor-only). |
 | Live clock | `Intl.DateTimeFormat` with `timeZone: 'Asia/Kolkata'`, ticking every 15s. |
 | Copy email | `navigator.clipboard.writeText`, falling back to `mailto:` if the clipboard API fails. |
@@ -110,12 +106,12 @@ data/profile.js  ──import──▶  components  ──render──▶  DOM
 ## Accessibility
 
 - Skip link, visible `:focus-visible` ring (accent), semantic landmarks (`header`, `nav`, `main`, `section`, `footer`, `dl`, `ol`).
-- `prefers-reduced-motion`: reveals render visible immediately, and animations and transitions are reduced to ~0ms. The marquee stops.
+- `prefers-reduced-motion`: reveals render visible immediately, and animations and transitions are reduced to ~0ms.
 - Text contrast: ink `#141414` on paper `#f1eee8` ≈ 16:1. Muted `#8a867f` is used only for small meta labels, never for body copy.
 
 ## Performance
 
-- About 74 kB gzipped JS (almost entirely React), about 4 kB gzipped CSS, and no images.
+- Main bundle: about 101 kB gzipped JS and about 12 kB gzipped CSS, with no images (measured from `npm run build`, 2026-12-17). Each prototype is a separate lazy chunk, plus a shared `ui` chunk of about 21 kB gzipped for Radix/shadcn.
 - Animations touch only `transform`/`opacity`, except the accordion's `grid-template-rows`.
 - Fonts load with `display=swap` and `preconnect`.
 
