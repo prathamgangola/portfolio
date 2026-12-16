@@ -22,11 +22,14 @@ portfolio/
 ├── vite.config.js            # React plugin + LocatorJS Babel plugin (dev only)
 ├── public/favicon.svg        # "pg" monogram
 ├── src/
-│   ├── main.jsx              # Entry: imports tokens.css → index.css → <App/>
+│   ├── main.jsx              # Entry: imports primitives → semantic → components → tokens → index.css → <App/>
 │   ├── App.jsx               # Page composition (section order)
 │   ├── index.css             # All component + layout styles, grouped by section
 │   ├── styles/
-│   │   └── tokens.css        # Design tokens (color, type, spacing, motion)
+│   │   ├── primitives.css    # L0 raw color palette
+│   │   ├── semantic.css      # L1 roles (surface-1, text-secondary…), light/dark
+│   │   ├── components.css    # L2 component color tokens → L1
+│   │   └── tokens.css        # Non-color tokens (type, spacing, motion)
 │   ├── data/
 │   │   └── profile.js        # ⭐ Content source of truth (from the CV)
 │   ├── hooks/
@@ -134,4 +137,4 @@ npm run preview   # serve dist/ locally
 
 - **New section:** add data to `profile.js`, create `components/X.jsx` using `<SectionHeader index="0n">` + `<Reveal>`, mount it in `App.jsx`, and add a link in `Nav.jsx`'s `links` array.
 - **Project images:** add `image` to a project in `profile.js`, put the file in `public/work/`, and render it inside `.work__lede`.
-- **Dark mode:** every section already inherits from tokens. Add a `[data-theme="dark"]` block to `tokens.css` that swaps `--paper`/`--ink`.
+- **Dark mode:** implemented. The `[data-theme="dark"]` block in `semantic.css` re-points the L1 roles; see DesignSystem.md → Color & token architecture.

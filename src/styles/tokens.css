@@ -1,20 +1,9 @@
 /* ==========================================================================
-   Design tokens — see DesignSystem.md for usage rules.
+   Non-color design tokens (type, spacing, layout, shape, motion).
+   Color lives in primitives.css → semantic.css → components.css.
+   See DesignSystem.md for usage rules.
    ========================================================================== */
 :root {
-  /* Color — paper & ink, one warm accent */
-  --paper: #f1eee8;
-  --paper-2: #e8e4dc;
-  --ink: #141414;
-  --ink-2: #1d1d1b;
-  --ink-soft: #57544f;
-  --ink-faint: #8a867f;
-  --line: rgba(20, 20, 20, 0.14);
-  --line-strong: rgba(20, 20, 20, 0.6);
-  --accent: #ff4f1a;
-  --accent-ink: #ffffff;
-  --signal: #2bb673;
-
   /* Type families */
   --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;

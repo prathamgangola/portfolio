@@ -1,0 +1,37 @@
+/* ==========================================================================
+   L0 — Primitive tokens
+   Raw palette values only. Named by what they ARE (hue + step), never by what
+   they're for. Nothing outside semantic.css may reference these.
+   See DesignSystem.md → "Token architecture".
+   ========================================================================== */
+:root {
+  /* Neutral — warm grey. 0 = lightest, 1000 = darkest */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f1eee8;
+  --color-neutral-100: #e8e4dc;
+  --color-neutral-150: #e6e2da;
+  --color-neutral-200: #ddd8ce;
+  --color-neutral-300: #bdb9b1;
+  --color-neutral-350: #b3afa7;
+  --color-neutral-500: #8a867f;
+  --color-neutral-700: #57544f;
+  --color-neutral-850: #1d1d1b;
+  --color-neutral-900: #1b1a18;
+  --color-neutral-950: #141414;
+  --color-neutral-1000: #121211;
+
+  /* Neutral alpha — hairlines. Number = opacity %. */
+  --color-neutral-950-a14: rgba(20, 20, 20, 0.14);
+  --color-neutral-950-a60: rgba(20, 20, 20, 0.6);
+  --color-neutral-50-a14: rgba(241, 238, 232, 0.14);
+  --color-neutral-50-a50: rgba(241, 238, 232, 0.5);
+
+  /* Orange — the one loud hue */
+  --color-orange-500: #ff4f1a;
+
+  /* Green — status only */
+  --color-green-500: #2bb673;
+
+  /* Blue / red — reserved. Add steps here when a feature needs them
+     (info, error). Don't use raw hex in components. */
+}

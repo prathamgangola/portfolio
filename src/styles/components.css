@@ -1,0 +1,94 @@
+/* ==========================================================================
+   L2 — Component tokens
+   Name = {component}-{part}-{state}-{property}. Value = an L1 semantic token.
+   index.css reads ONLY these (or L1 for generic page-level roles); it never
+   touches L0 primitives or raw colors.
+   Declared on :root AND .section--ink so they re-resolve against the ink
+   ground's remapped semantic tokens.
+   See DesignSystem.md → "Token architecture".
+   ========================================================================== */
+:root,
+.section--ink {
+  /* Page */
+  --page-background: var(--surface-1);
+  --page-text: var(--text-primary);
+  --selection-background: var(--surface-accent);
+  --selection-text: var(--text-on-accent);
+  --focus-ring-color: var(--border-focus);
+  --skip-link-background: var(--surface-inverse);
+  --skip-link-text: var(--text-inverse);
+
+  /* Text utilities */
+  --text-muted-color: var(--text-tertiary);
+  --text-muted-strong-color: var(--text-secondary);
+
+  /* Ink section */
+  --section-ink-background: var(--surface-dark);
+  --section-ink-text: var(--text-primary);
+
+  /* Section header */
+  --section-header-border: var(--border-strong);
+
+  /* Nav */
+  --nav-scrolled-background: var(--surface-1);
+  --nav-progress-background: var(--surface-inverse);
+  --nav-sheet-divider: var(--border-subtle);
+
+  /* Theme toggle */
+  --theme-toggle-default-border: var(--border-strong);
+  --theme-toggle-hover-background: var(--surface-inverse);
+  --theme-toggle-hover-text: var(--text-inverse);
+
+  /* Button — primary */
+  --button-primary-default-background: var(--surface-accent);
+  --button-primary-default-text: var(--text-on-accent);
+  --button-primary-hover-background: var(--surface-accent);
+  --button-primary-hover-text: var(--text-on-accent);
+
+  /* Button — ghost */
+  --button-ghost-default-background: transparent;
+  --button-ghost-default-text: var(--text-primary);
+  --button-ghost-default-border: var(--border-strong);
+  --button-ghost-hover-background: var(--surface-inverse);
+  --button-ghost-hover-text: var(--text-inverse);
+
+  /* Hero */
+  --hero-meta-border: var(--border-strong);
+  --hero-meta-text: var(--text-secondary);
+  --hero-status-text: var(--text-primary);
+  --hero-status-dot: var(--status-success);
+  --hero-intro-text: var(--text-secondary);
+  --hero-title-accent: var(--text-accent);
+  --hero-arrow-default-border: var(--border-strong);
+  --hero-arrow-hover-background: var(--surface-inverse);
+  --hero-arrow-hover-text: var(--text-inverse);
+
+  /* Experience timeline */
+  --timeline-rail: var(--border-strong);
+  --timeline-dot: var(--surface-accent);
+  --timeline-role-text: var(--text-secondary);
+  --timeline-summary-text: var(--text-secondary);
+  --timeline-divider: var(--border-subtle);
+  --timeline-link-id-text: var(--text-tertiary);
+  --timeline-link-hover-text: var(--text-accent);
+  --timeline-note-text: var(--text-accent);
+
+  /* Tick list */
+  --tick-text: var(--text-secondary);
+  --tick-bullet: var(--text-accent);
+
+  /* Tag */
+  --tag-default-border: var(--border-strong);
+
+  /* Work row (accordion) */
+  --work-row-border: var(--border-strong);
+  --work-row-hover-background: var(--surface-2);
+  --work-row-id-text: var(--text-tertiary);
+  --work-row-open-title-text: var(--text-accent);
+  --work-icon-default-border: var(--border-strong);
+  --work-icon-open-background: var(--surface-inverse);
+  --work-icon-open-text: var(--text-inverse);
+
+  /* Contact / footer */
+  --contact-border: var(--border-subtle);
+}

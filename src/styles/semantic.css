@@ -1,0 +1,71 @@
+/* ==========================================================================
+   L1 — Semantic tokens
+   Name = role, value = an L0 primitive. This is the ONLY layer that points at
+   primitives, and the only layer that changes between themes.
+   See DesignSystem.md → "Token architecture".
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Surfaces — 1 = page, 2 = raised/hover, 3 = pressed/strongest */
+  --surface-1: var(--color-neutral-50);
+  --surface-2: var(--color-neutral-100);
+  --surface-3: var(--color-neutral-200);
+  --surface-inverse: var(--color-neutral-950); /* opposite of the current ground */
+  --surface-dark: var(--color-neutral-950);    /* always-dark sections (.section--ink) */
+  --surface-accent: var(--color-orange-500);
+
+  /* Text */
+  --text-primary: var(--color-neutral-950);
+  --text-secondary: var(--color-neutral-700);
+  --text-tertiary: var(--color-neutral-500);
+  --text-inverse: var(--color-neutral-50);
+  --text-accent: var(--color-orange-500);
+  --text-on-accent: var(--color-neutral-0);
+
+  /* Borders */
+  --border-subtle: var(--color-neutral-950-a14);
+  --border-strong: var(--color-neutral-950-a60);
+  --border-focus: var(--color-orange-500);
+
+  /* Status */
+  --status-success: var(--color-green-500);
+
+  /* Browser chrome (read by ThemeToggle for <meta name="theme-color">) */
+  --chrome-theme-color: var(--color-neutral-50);
+}
+
+/* Dark theme — set via data-theme on <html>. Only L1 values change. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-1: var(--color-neutral-1000);
+  --surface-2: var(--color-neutral-900);
+  --surface-3: var(--color-neutral-850);
+  --surface-inverse: var(--color-neutral-50);
+  --surface-dark: var(--color-neutral-850);
+
+  --text-primary: var(--color-neutral-50);
+  --text-secondary: var(--color-neutral-350);
+  --text-inverse: var(--color-neutral-950);
+
+  --border-subtle: var(--color-neutral-50-a14);
+  --border-strong: var(--color-neutral-50-a50);
+
+  --chrome-theme-color: var(--color-neutral-1000);
+}
+
+/* Always-dark ground (Recognition, Contact). Re-maps the roles so the same
+   component CSS reads correctly on both grounds, in either theme. */
+.section--ink {
+  --surface-1: var(--surface-dark);
+  --surface-inverse: var(--color-neutral-50);
+
+  --text-primary: var(--color-neutral-50);
+  --text-secondary: var(--color-neutral-300);
+  --text-tertiary: var(--color-neutral-500);
+  --text-inverse: var(--color-neutral-950);
+
+  --border-subtle: var(--color-neutral-50-a14);
+  --border-strong: var(--color-neutral-50-a50);
+}

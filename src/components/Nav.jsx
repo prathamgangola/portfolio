@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { profile } from '../data/profile'
+import ThemeToggle from './ThemeToggle'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 
 const links = [
@@ -29,6 +30,8 @@ export default function Nav() {
           ))}
         </nav>
 
+        <div className="nav__actions">
+        <ThemeToggle />
         <button
           className="nav__toggle mono"
           aria-expanded={open}
@@ -37,6 +40,7 @@ export default function Nav() {
         >
           {open ? 'Close' : 'Menu'}
         </button>
+        </div>
       </div>
 
       <div id="mobile-menu" className="nav__sheet" hidden={!open}>

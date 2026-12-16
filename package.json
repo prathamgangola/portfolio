@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -17,6 +19,7 @@
     "@babel/core": "^7.29.20",
     "@locator/babel-jsx": "^2.0.0",
     "@locator/runtime": "^2.0.0",
+    "@playwright/test": "^1.66.0",
     "@rolldown/plugin-babel": "^0.3.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

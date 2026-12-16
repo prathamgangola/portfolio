@@ -11,7 +11,7 @@ The look draws on the shared sensibility of the four references: **indisea.com**
 | Type-as-hero, huge tight display headlines | `--fs-hero` up to 10.5rem, `letter-spacing: -0.045em`, staggered line indents |
 | Mixing a neutral grotesk with an expressive serif | Inter Tight + *Instrument Serif italic* on alternating words and lines |
 | Catalogue / index feel | `(01)` section numbers, mono uppercase meta, `01 — 06` project index |
-| Hairline grids and quiet structure | 1px rules at 14% / 60% ink; 12-column grid |
+| Hairline grids and quiet structure | 1px rules at 14% / 60% ink (`--border-subtle` / `--border-strong`); 12-column grid |
 | Restrained, warm palette | Off-white paper, near-black ink, a single orange accent |
 | Studio details | Live local-time clock, "open to conversations" status dot, giant footer wordmark |
 | Smooth, editorial motion | Masked line reveals, fade-up on scroll, marquee, roll-over links |
@@ -24,24 +24,105 @@ The look draws on the shared sensibility of the four references: **indisea.com**
 
 ---
 
-## Color
+## Color & token architecture
 
-| Token | Value | Use |
+Color is built in three layers. Each layer may only reference the one directly below it.
+
+```
+L0 primitives.css  ──►  L1 semantic.css  ──►  L2 components.css  ──►  index.css / JSX
+ raw palette values      roles (surface-1…)    button-primary-…        screens & components
+```
+
+| Layer | File | Names describe | Value is | Who may read it |
+|---|---|---|---|---|
+| **L0 Primitive** | `src/styles/primitives.css` | What it *is* (`--color-neutral-500`) | A raw hex / rgba | Only `semantic.css` |
+| **L1 Semantic** | `src/styles/semantic.css` | What it's *for* (`--surface-2`, `--text-secondary`) | An L0 token | `components.css`, and generic page-level CSS |
+| **L2 Component** | `src/styles/components.css` | Which part, which state (`--button-primary-hover-background`) | An L1 token | `index.css` and components |
+
+**Rule:** no component or screen references a primitive or a raw color. If a style needs a color, use an L2 token; if none exists, add one in `components.css` pointing at an L1 token; if no suitable role exists, add the role in `semantic.css` first. Never skip a layer.
+
+Check for leaks: `grep -rnE "color-(neutral|orange|green)|#[0-9a-f]{3,8}\b|rgba?\(" src | grep -v primitives.css` should return only `semantic.css` lines for the primitive pattern, and nothing else.
+
+### L0 — Primitives (`primitives.css`)
+
+Named hue + step. Lower = lighter. Never named by purpose.
+
+| Family | Token | Value |
 |---|---|---|
-| `--paper` | `#f1eee8` | Default page background |
-| `--paper-2` | `#e8e4dc` | Hover fill (project rows) |
-| `--ink` | `#141414` | Text on paper; background of ink sections |
-| `--ink-soft` | `#57544f` | Secondary body copy |
-| `--ink-faint` | `#8a867f` | Meta labels only (small mono) |
-| `--line` | `rgba(20,20,20,.14)` | Default hairline |
-| `--line-strong` | `rgba(20,20,20,.6)` | Section-header rule, list dividers |
-| `--accent` | `#ff4f1a` | One highlight per viewport, plus selection and focus ring |
-| `--accent-ink` | `#ffffff` | Text on accent |
-| `--signal` | `#2bb673` | "Available" status dot only |
+| Neutral (warm grey) | `--color-neutral-0` | `#ffffff` |
+| | `--color-neutral-50` | `#f1eee8` |
+| | `--color-neutral-100` | `#e8e4dc` |
+| | `--color-neutral-150` | `#e6e2da` |
+| | `--color-neutral-200` | `#ddd8ce` |
+| | `--color-neutral-300` | `#bdb9b1` |
+| | `--color-neutral-350` | `#b3afa7` |
+| | `--color-neutral-500` | `#8a867f` |
+| | `--color-neutral-700` | `#57544f` |
+| | `--color-neutral-850` | `#1d1d1b` |
+| | `--color-neutral-900` | `#1b1a18` |
+| | `--color-neutral-950` | `#141414` |
+| | `--color-neutral-1000` | `#121211` |
+| Neutral alpha | `--color-neutral-950-a14` / `-a60` | `rgba(20,20,20,.14 / .6)` |
+| | `--color-neutral-50-a14` / `-a50` | `rgba(241,238,232,.14 / .5)` |
+| Orange | `--color-orange-500` | `#ff4f1a` |
+| Green | `--color-green-500` | `#2bb673` |
+| Blue, Red | *reserved* | Add steps here when a feature needs info / error colors |
 
-**Ink sections** (`.section--ink`) invert the scheme by re-declaring `--line`, `--line-strong`, `--ink-soft` and `--ink-faint` locally, so the same component CSS works on both grounds.
+### L1 — Semantic (`semantic.css`)
 
-Contrast: ink/paper ≈ 16:1, ink-soft/paper ≈ 7:1, paper/ink ≈ 16:1. A paper-grain SVG noise overlay sits at 5% opacity.
+Light is the default. `:root[data-theme='dark']` re-points the same names, so **theming only ever edits this file.**
+
+| Group | Token | Light → | Dark → | Use |
+|---|---|---|---|---|
+| Surface | `--surface-1` | neutral-50 | neutral-1000 | Page background |
+| | `--surface-2` | neutral-100 | neutral-900 | Raised / hover fill |
+| | `--surface-3` | neutral-200 | neutral-850 | Pressed / strongest fill |
+| | `--surface-inverse` | neutral-950 | neutral-50 | Opposite of the ground: filled hover states |
+| | `--surface-dark` | neutral-950 | neutral-850 | Always-dark sections |
+| | `--surface-accent` | orange-500 | orange-500 | Accent fills |
+| Text | `--text-primary` | neutral-950 | neutral-50 | Body and headings |
+| | `--text-secondary` | neutral-700 | neutral-350 | Supporting copy |
+| | `--text-tertiary` | neutral-500 | neutral-500 | Meta labels only |
+| | `--text-inverse` | neutral-50 | neutral-950 | Text on `--surface-inverse` |
+| | `--text-accent` | orange-500 | orange-500 | Accent text |
+| | `--text-on-accent` | neutral-0 | neutral-0 | Text on `--surface-accent` |
+| Border | `--border-subtle` | neutral-950-a14 | neutral-50-a14 | Hairline |
+| | `--border-strong` | neutral-950-a60 | neutral-50-a50 | Section rules, dividers |
+| | `--border-focus` | orange-500 | orange-500 | Focus ring |
+| Status | `--status-success` | green-500 | green-500 | "Available" dot only |
+| Chrome | `--chrome-theme-color` | neutral-50 | neutral-1000 | Mobile browser bar (`<meta theme-color>`) |
+
+**Ink sections** (`.section--ink`) stay dark in both themes. They remap `--surface-1`, `--surface-inverse`, `--text-*` and `--border-*` to the on-dark values, so the same component CSS reads correctly on either ground. This is why `components.css` declares its tokens on `:root, .section--ink`: they must re-resolve inside the remapped scope.
+
+### L2 — Component tokens (`components.css`)
+
+Naming: `--{component}-{part}-{state}-{property}`, with the state omitted when there is only one.
+
+| Component | Tokens (→ L1) |
+|---|---|
+| Page | `--page-background` → surface-1 · `--page-text` → text-primary · `--selection-background` → surface-accent · `--selection-text` → text-on-accent · `--focus-ring-color` → border-focus |
+| Skip link | `--skip-link-background` → surface-inverse · `--skip-link-text` → text-inverse |
+| Section header | `--section-header-border` → border-strong |
+| Nav | `--nav-scrolled-background` → surface-1 · `--nav-progress-background` → surface-inverse · `--nav-sheet-divider` → border-subtle |
+| Theme toggle | `--theme-toggle-default-border` → border-strong · `--theme-toggle-hover-background` → surface-inverse · `--theme-toggle-hover-text` → text-inverse |
+| Button primary | `--button-primary-default-background` / `-hover-background` → surface-accent · `--button-primary-default-text` / `-hover-text` → text-on-accent |
+| Button ghost | `--button-ghost-default-background` → transparent · `-default-text` → text-primary · `-default-border` → border-strong · `-hover-background` → surface-inverse · `-hover-text` → text-inverse |
+| Hero | `--hero-meta-border` · `--hero-meta-text` · `--hero-status-text` · `--hero-status-dot` → status-success · `--hero-intro-text` · `--hero-title-accent` → text-accent · `--hero-arrow-default-border` · `--hero-arrow-hover-background` · `--hero-arrow-hover-text` |
+| Timeline | `--timeline-rail` · `--timeline-dot` → surface-accent · `--timeline-role-text` · `--timeline-summary-text` · `--timeline-divider` · `--timeline-link-id-text` · `--timeline-link-hover-text` · `--timeline-note-text` |
+| Tick list | `--tick-text` → text-secondary · `--tick-bullet` → text-accent |
+| Tag | `--tag-default-border` → border-strong |
+| Work row | `--work-row-border` · `--work-row-hover-background` → surface-2 · `--work-row-id-text` · `--work-row-open-title-text` → text-accent · `--work-icon-default-border` · `--work-icon-open-background` → surface-inverse · `--work-icon-open-text` → text-inverse |
+| Ink section / Contact | `--section-ink-background` → surface-dark · `--section-ink-text` · `--contact-border` → border-subtle |
+| Utilities | `--text-muted-color` → text-tertiary · `--text-muted-strong-color` → text-secondary |
+
+### Adding or changing color
+
+- **Re-skin or add a theme:** edit `semantic.css` only.
+- **Change the brand orange:** edit `--color-orange-500` only.
+- **New component:** add `--{component}-…` tokens to `components.css`, then use them in `index.css`.
+- **One exception:** the pre-paint script in `index.html` sets `<meta name="theme-color">` with literal hexes, because it runs before CSS loads. Keep them in sync with `--chrome-theme-color`; after load, `ThemeToggle` reads the token.
+
+Contrast: text-primary/surface-1 ≈ 16:1 and text-secondary/surface-1 ≈ 7:1 in light. Dark mirrors these. A paper-grain SVG noise overlay sits at 5% opacity.
 
 ---
 
@@ -95,7 +176,7 @@ Contrast: ink/paper ≈ 16:1, ink-soft/paper ≈ 7:1, paper/ink ≈ 16:1. A pape
 
 ### Section header
 ```
-───────────────────────────────────────────────────────────  (1px --line-strong)
+───────────────────────────────────────────────────────────  (1px --section-header-border)
 (02)   EXPERIENCE                                2023 — NOW
 ```
 Every section opens with this. It is all mono, the index is in parentheses, and the aside is right-aligned. The aside hides below 560px.
@@ -119,7 +200,7 @@ Grid: `id · title · org · period · (+)`. On hover, a paper-2 fill wipes up f
 Each item has a mono `→` bullet in the accent and soft-ink text.
 
 ### Tag
-Pill, 1px `--line-strong` border, 11px mono.
+Pill, 1px `--tag-default-border` border, 11px mono.
 
 ### Table row (Recognition)
 Grid: `year · title · org · note`. On hover the row indents by 12px and the year turns accent.
@@ -162,6 +243,7 @@ The full name at viewport width, set at `-0.06em` tracking, with the surname in 
 | Do | Don't |
 |---|---|
 | Use the accent once per screen | Add a second accent color |
+| Reference L2 (or L1) tokens in styles | Reference `--color-*` primitives or raw hex outside `semantic.css` |
 | Let headlines run huge with negative tracking | Center-align long body copy |
 | Separate with hairlines and whitespace | Use cards, shadows or rounded panels |
 | Mix grotesk and italic serif inside a headline | Italicise whole paragraphs |
