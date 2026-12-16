@@ -1,4 +1,4 @@
-import { profile, education } from '../data/profile'
+import { profile, education, stack } from '../data/profile'
 import SectionHeader from './SectionHeader'
 import Reveal from './Reveal'
 
@@ -13,7 +13,9 @@ export default function About() {
           <p>Specialist, HCLTech</p>
           <p className="mono muted mt-s">Education</p>
           <p>{education.degree}</p>
-          <p className="muted">{education.school} · {education.score}</p>
+          <p className="muted">{education.school}</p>
+          <p className="mono muted mt-s">Stack</p>
+          <p>{stack.join(' · ')}</p>
         </Reveal>
 
         <div className="about__body">
@@ -25,14 +27,6 @@ export default function About() {
         </div>
       </div>
 
-      <dl className="stats">
-        {profile.stats.map((s, i) => (
-          <Reveal className="stat" key={s.label} delay={i * 70}>
-            <dt className="mono muted">{s.label}</dt>
-            <dd className="display stat__value">{s.value}</dd>
-          </Reveal>
-        ))}
-      </dl>
     </section>
   )
 }

@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { profile, YEAR } from '../data/profile'
-import { useLocalTime } from '../hooks/useLocalTime'
 import Reveal from './Reveal'
 
 export default function Contact() {
-  const time = useLocalTime(profile.timezone)
   const [copied, setCopied] = useState(false)
 
   const copy = async () => {
@@ -21,9 +19,8 @@ export default function Contact() {
     <footer className="contact section--ink" id="contact">
       <div className="container">
         <div className="section-header">
-          <span className="mono">(05)</span>
+          <span className="mono">(04)</span>
           <span className="mono">Contact</span>
-          <span className="mono section-header__aside">Say hello</span>
         </div>
 
         <Reveal as="h2" className="contact__title display">
@@ -45,27 +42,10 @@ export default function Contact() {
             <p className="mono muted">Elsewhere</p>
             <a className="link-underline" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </div>
-          <div>
-            <p className="mono muted">Based in</p>
-            <p>{profile.location}</p>
-          </div>
-          <div>
-            <p className="mono muted">Local time</p>
-            <p>{time} IST</p>
-          </div>
-          <div>
-            <p className="mono muted">Back to</p>
-            <a className="link-underline" href="#top">Top ↑</a>
-          </div>
-        </div>
-
-        <div className="contact__wordmark display" aria-hidden="true">
-          Pratham <span className="serif-italic">Gangola</span>
         </div>
 
         <div className="contact__legal mono muted">
           <span>© {YEAR} {profile.name}</span>
-          <span>Designed & built with React</span>
         </div>
       </div>
     </footer>

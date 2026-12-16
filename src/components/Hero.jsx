@@ -1,11 +1,10 @@
-import { profile, YEAR } from '../data/profile'
+import { profile } from '../data/profile'
 
 export default function Hero() {
   return (
     <section className="hero container" id="top">
       <div className="hero__top mono">
         <span>{profile.role}</span>
-        <span>Portfolio © {YEAR}</span>
         {profile.available && (
           <span className="hero__status">
             <i className="dot" aria-hidden="true" /> Open to conversations

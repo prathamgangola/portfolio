@@ -1,10 +1,8 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Marquee from './components/Marquee'
 import About from './components/About'
 import Experience from './components/Experience'
 import Work from './components/Work'
-import Recognition from './components/Recognition'
 import Contact from './components/Contact'
 
 export default function App() {
@@ -14,11 +12,9 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
         <About />
         <Experience />
         <Work />
-        <Recognition />
       </main>
       <Contact />
     </>

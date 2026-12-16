@@ -1,18 +1,15 @@
 import { useState } from 'react'
 import { profile } from '../data/profile'
-import { useLocalTime } from '../hooks/useLocalTime'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 
 const links = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#work', label: 'Work' },
-  { href: '#recognition', label: 'Recognition' },
   { href: '#contact', label: 'Contact' },
 ]
 
 export default function Nav() {
-  const time = useLocalTime(profile.timezone)
   const { progress, scrolled } = useScrollProgress()
   const [open, setOpen] = useState(false)
 
@@ -23,10 +20,6 @@ export default function Nav() {
           <span className="serif-italic">{profile.initials.toLowerCase()}</span>
           <span className="mono nav__logo-name">{profile.shortName}</span>
         </a>
-
-        <span className="mono nav__meta">
-          {profile.location} — {time} IST
-        </span>
 
         <nav className="nav__links" aria-label="Primary">
           {links.map((l) => (

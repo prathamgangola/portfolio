@@ -21,19 +21,9 @@ export const profile = {
     'I work where business rules meet code — the scoring logic that decides a loan, the license check that decides who gets in, the dashboard permission that decides what someone sees.',
     'My comfort zone is full-stack delivery: Java, JavaScript and SQL on the ground, MongoDB and an AI chatbot on the current platform. I own features end-to-end, from requirement analysis through UAT, SIT and production — and I write the documentation so the next person doesn’t have to guess.',
   ],
-  stats: [
-    { value: '3+', label: 'Years shipping production software' },
-    { value: '8.92', label: 'CGPA, B.Tech — DIT University' },
-    { value: '2×', label: 'Microsoft Azure certifications' },
-    { value: 'Top 3', label: 'Rank in B.Tech, three years running' },
-  ],
 }
 
-export const capabilities = [
-  'Java', 'JavaScript', 'SQL', 'MongoDB', 'Stored Procedures', 'Query Tuning',
-  'AI Chatbots', 'Dashboard Builders', 'RBAC', 'License Systems', 'Credit Scoring',
-  'Newgen Platform', 'Go', 'React', 'Azure',
-]
+export const stack = ['Java', 'JavaScript', 'SQL', 'MongoDB', 'React', 'Go', 'Azure']
 
 export const experience = [
   {
@@ -64,6 +54,7 @@ export const experience = [
       'Built with Java, JavaScript and SQL — complex stored procedures, transformation scripts, query tuning.',
       'Took features from requirement analysis through UAT, SIT and production deployment.',
       'Documented every change for long-term maintainability and team knowledge sharing.',
+      'Recipient of the Pinnacle Performance Award for dedication and effective issue management.',
     ],
   },
 ]
@@ -82,7 +73,6 @@ export const projects = [
       'AI-powered chatbot that assists users inside the dashboard builder.',
       'Customisable dashboards, widgets, personas and user-specific views.',
       'Role-based and user/agent-based dashboard access — users see only what they own, are assigned, or are permitted.',
-      'Persona and widget descriptions for richer context and clearer configuration.',
       'Client-specific personas designed from API docs, business requirements and customer use cases.',
     ],
   },
@@ -98,7 +88,6 @@ export const projects = [
       'New banking-history fields feeding an enhanced credit-scoring model.',
       'Optimised templates auto-dispatched at initiation, submission and other key stages.',
       'Standardised STLA (Straight Through Loan Application) classification on credit score, amount, adverse checks and deviations.',
-      'Faster access and review of documents submitted during the application.',
     ],
   },
   {
@@ -116,19 +105,6 @@ export const projects = [
   },
   {
     id: '04',
-    title: 'Copy Data',
-    org: 'Newgen Software',
-    period: '2023 — 2024',
-    tags: ['Onboarding', 'UX'],
-    lede: 'Pre-populating applications for repeat customers — no more re-typing.',
-    points: [
-      'Eliminated redundant data entry for existing customers.',
-      'Pre-populated new applications, cutting processing time for repeat customers.',
-      'A faster, friendlier experience for bank staff and applicants alike.',
-    ],
-  },
-  {
-    id: '05',
     title: 'Credit Scoring Module',
     org: 'Newgen Software',
     period: '2023',
@@ -140,33 +116,10 @@ export const projects = [
       'Built to scale with growing application volume while staying simple for staff.',
     ],
   },
-  {
-    id: '06',
-    title: 'Ticket Booking CLI',
-    org: 'Personal',
-    period: '2025',
-    tags: ['Go', 'Concurrency'],
-    lede: 'A small Go application to learn the language from first principles.',
-    points: [
-      'Loops, conditionals, slices, maps and user input via Scan.',
-      'Go’s concurrency model with WaitGroup; time.Sleep to simulate delays.',
-      'Formatted I/O with the fmt package.',
-    ],
-  },
-]
-
-export const recognition = [
-  { year: 'Award', title: 'Pinnacle Performance Award', org: 'Newgen Software', note: 'For dedication and effective issue management.' },
-  { year: '2021—23', title: '2nd Rank, B.Tech — two consecutive years', org: 'DIT University', note: 'Academic distinction awards totalling ₹15,000.' },
-  { year: '2020—21', title: '3rd Rank, B.Tech', org: 'DIT University', note: 'Academic distinction with a ₹10,000 award.' },
-  { year: '2022—23', title: 'Placement Activities Appreciation', org: 'DIT University', note: 'For helping fellow students reach their career goals.' },
-  { year: 'Cert.', title: 'Microsoft Certified: Azure Fundamentals', org: 'Microsoft', note: 'AZ-900' },
-  { year: 'Cert.', title: 'Microsoft Certified: Azure AI Fundamentals', org: 'Microsoft', note: 'AI-900' },
 ]
 
 export const education = {
   school: 'DIT University',
   degree: 'Bachelor of Technology',
   place: 'Dehradun, Uttarakhand',
-  score: '8.92 CGPA',
 }
