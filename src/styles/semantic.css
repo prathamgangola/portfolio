@@ -14,6 +14,7 @@
   --surface-inverse: var(--color-neutral-950); /* opposite of the current ground */
   --surface-dark: var(--color-neutral-950);    /* always-dark sections (.section--ink) */
   --surface-accent: var(--color-orange-500);
+  --surface-overlay: var(--color-neutral-950-a60); /* modal scrim */
 
   /* Text */
   --text-primary: var(--color-neutral-950);
@@ -30,6 +31,7 @@
 
   /* Status */
   --status-success: var(--color-green-500);
+  --status-danger: var(--color-red-500);
 
   /* Browser chrome (read by ThemeToggle for <meta name="theme-color">) */
   --chrome-theme-color: var(--color-neutral-50);

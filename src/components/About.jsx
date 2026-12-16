@@ -1,13 +1,10 @@
 import { profile, education, stack } from '../data/profile'
-import SectionHeader from './SectionHeader'
 import Reveal from './Reveal'
 
 export default function About() {
   return (
     <section className="section container" id="about">
-      <SectionHeader index="01" label="About" aside="Index / Profile" />
-
-      <div className="grid about">
+      <div className="grid-12 about">
         <Reveal className="about__label">
           <p className="mono muted">Currently</p>
           <p>Specialist, HCLTech</p>

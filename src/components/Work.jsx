@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { projects } from '../data/profile'
-import SectionHeader from './SectionHeader'
 import Reveal from './Reveal'
+import PrototypeDialog from './PrototypeDialog'
 
 /** Index-style project list. Each row expands as an accordion to reveal details. */
 export default function Work() {
@@ -9,8 +9,6 @@ export default function Work() {
 
   return (
     <section className="section container" id="work">
-      <SectionHeader index="03" label="Selected Work" aside={`${projects.length} Projects`} />
-
       <Reveal as="h2" className="section-title display">
         Things I’ve <span className="serif-italic">built</span>
       </Reveal>
@@ -35,11 +33,14 @@ export default function Work() {
 
               <div className="work__panel" id={`work-${p.id}`} role="region" aria-label={p.title}>
                 <div className="work__panel-inner">
-                  <div className="work__detail grid">
+                  <div className="work__detail grid-12">
                     <div className="work__lede">
                       <p className="statement-s">{p.lede}</p>
                       <div className="tags">
                         {p.tags.map((t) => <span className="tag mono" key={t}>{t}</span>)}
+                      </div>
+                      <div className="work__demo">
+                        <PrototypeDialog project={p} />
                       </div>
                     </div>
                     <ul className="ticks work__points">

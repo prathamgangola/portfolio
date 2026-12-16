@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Non-color design tokens (type, spacing, layout, shape, motion).
+   Non-color design tokens (type, layout, shape, motion). Spacing lives in primitives.css (L0).
    Color lives in primitives.css → semantic.css → components.css.
    See DesignSystem.md for usage rules.
    ========================================================================== */
@@ -18,17 +18,7 @@
   --fs-h2: clamp(2.75rem, 1.6rem + 5vw, 6.5rem);
   --fs-hero: clamp(3rem, 0.5rem + 8.4vw, 10.5rem);
 
-  /* Spacing — 4px base */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
-  --space-10: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  /* Spacing — defined in L0 (primitives.css) */
 
   /* Layout */
   --gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);

@@ -28,6 +28,12 @@ Leak check (must return nothing):
 
 Only exception: the pre-paint script in `index.html` sets `<meta name="theme-color">` with literal hexes; keep them in sync with `--chrome-theme-color`.
 
+### Spacing tokens
+Spacing tokens (`--space-*`) are defined in **L0** (`primitives.css`) itself. They are used directly by components; there is no semantic/component alias layer for spacing.
+
+### Buttons on phones
+In phone view (≤560px) buttons are **always stacked vertically and set to fill** the available width. Apply this to every new button or button group (`.pill`, shadcn `Button` rows, dialog actions).
+
 ### Other tokens
 - Type, spacing, layout, radius and motion tokens live in `src/styles/tokens.css`. Use them (`--space-*`, `--fs-*`, `--dur-*`, `--ease-*`) instead of magic numbers where a token fits.
 - One accent color (orange), used once per screen. Don't add a second accent.
@@ -35,6 +41,8 @@ Only exception: the pre-paint script in `index.html` sets `<meta name="theme-col
 - Animate only `transform` and `opacity` (plus the accordion's `grid-template-rows`); respect `prefers-reduced-motion`.
 
 ### Keep docs in sync
+Whenever you add or change anything (feature, component, prototype, file, token, rule), **check both `Architecture.md` and `DesignSystem.md` and update them accordingly** in the same change.
+
 Any token added, renamed or removed must be updated in `DesignSystem.md` (L0/L1/L2 tables) in the same change.
 
 ## Testing

@@ -32,6 +32,22 @@
   /* Green — status only */
   --color-green-500: #2bb673;
 
-  /* Blue / red — reserved. Add steps here when a feature needs them
-     (info, error). Don't use raw hex in components. */
+  /* Red — status only (errors, destructive actions) */
+  --color-red-500: #e5484d;
+
+  /* Blue — reserved. Add steps here when a feature needs them (info).
+     Don't use raw hex in components. */
+
+  /* Spacing — 4px base. Spacing tokens are defined here, at L0, and used directly
+     by components (no semantic/component aliasing needed). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
 }

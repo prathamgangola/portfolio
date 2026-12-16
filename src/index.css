@@ -91,7 +91,7 @@ ul, ol { list-style: none; }
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-.grid {
+.grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
@@ -100,14 +100,6 @@ ul, ol { list-style: none; }
 .section + .section { padding-top: 0; } /* avoid doubled gaps between adjacent sections */
 .section-title { font-size: var(--fs-h2); margin-bottom: var(--space-7); max-width: 14ch; }
 
-.section-header {
-  display: flex;
-  gap: var(--space-6);
-  border-top: 1px solid var(--section-header-border);
-  padding-top: var(--space-3);
-  margin-bottom: var(--space-7);
-}
-.section-header__aside { margin-left: auto; }
 
 /* ==========================================================================
    Reveal on scroll
@@ -346,6 +338,7 @@ ul, ol { list-style: none; }
 .work__detail { padding: var(--space-3) 0 var(--space-6); row-gap: var(--space-6); }
 .work__lede { grid-column: 1 / span 6; padding-left: calc(4rem + var(--space-4)); display: flex; flex-direction: column; gap: var(--space-5); }
 .work__points { grid-column: 8 / span 5; }
+.work__demo { margin-top: var(--space-2); }
 
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .tag {
@@ -419,10 +412,16 @@ ul, ol { list-style: none; }
   .work__points { padding-left: calc(2.5rem + var(--space-4)); }
 }
 
+/* Phone: buttons stack vertically and fill the width (see CLAUDE.md). */
+@media (max-width: 560px) {
+  .contact__actions { flex-direction: column; align-items: stretch; }
+  .pill { width: 100%; justify-content: center; }
+  .lab-actions { flex-direction: column; align-items: stretch; }
+  .lab-actions > [data-slot='button'] { width: 100%; margin-left: 0; }
+}
+
 @media (max-width: 560px) {
   .hero__intro, .hero__scroll { grid-column: 1 / -1; justify-self: start; }
-  .section-header { gap: var(--space-4); }
-  .section-header__aside { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

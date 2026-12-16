@@ -11,6 +11,7 @@ A single-page React portfolio for **Pratham Singh Gangola**, built with Vite. It
 | Styling | Plain CSS + CSS custom properties | Tokens live in one file; no build-time CSS tooling to maintain |
 | Motion | CSS transitions/keyframes + `IntersectionObserver` | Editorial motion without shipping GSAP / Framer Motion |
 | Fonts | Google Fonts: Inter Tight, Instrument Serif, JetBrains Mono | See `DesignSystem.md` |
+| Prototypes | shadcn/ui (Radix) + Tailwind v4 | Interactive project demos, code-split and lazy-loaded; bridged to the token system in `styles/shadcn.css` |
 | Lint | oxlint (from the Vite template) | Fast, zero-config |
 | Dev tooling | LocatorJS (React, data-id mode) | Alt/Option+click any element in the browser to open its source. Dev server only |
 
@@ -29,6 +30,7 @@ portfolio/
 │   │   ├── primitives.css    # L0 raw color palette
 │   │   ├── semantic.css      # L1 roles (surface-1, text-secondary…), light/dark
 │   │   ├── components.css    # L2 component color tokens → L1
+│   │   ├── shadcn.css        # Tailwind v4 theme: shadcn colour names → L2 --ui-* tokens
 │   │   └── tokens.css        # Non-color tokens (type, spacing, motion)
 │   ├── data/
 │   │   └── profile.js        # ⭐ Content source of truth (from the CV)
@@ -36,7 +38,17 @@ portfolio/
 │   │   ├── useReveal.js          # Reveals content once on scroll (IntersectionObserver)
 │   │   ├── useLocalTime.js       # Live IST clock (Intl.DateTimeFormat)
 │   │   └── useScrollProgress.js  # rAF-throttled scroll progress + "scrolled" flag
+│   ├── lib/utils.js          # shadcn `cn()` helper
+│   ├── projects/             # ⭐ One folder per project prototype (lazy-loaded)
+│   │   ├── index.js          # Registry: profile.projects[].prototype → lazy component
+│   │   ├── shared/ui.jsx     # LabSection, Field, Status, Meter, SampleNotice
+│   │   ├── cybersecurity-platform/  # Licenses · Dashboard builder + assistant · Access control
+│   │   ├── coe-loan-scoring/        # Dynamic scoring, bureau reallocation, STLA, stage templates
+│   │   ├── onboarding-portal/       # Stepper widget, 2-layer validation, SQL pipeline, queue
+│   │   └── credit-scoring/          # Loan-type weights, risk grade, batch grading
 │   └── components/
+│       ├── ui/               # shadcn components (button, dialog, tabs, select…), tuned to the design system
+│       ├── PrototypeDialog.jsx  # "Try the prototype" pill + Dialog hosting a lazy prototype
 │       ├── Nav.jsx           # Fixed header, live clock, roll-links, mobile sheet, progress bar
 │       ├── Hero.jsx          # Masked line-by-line headline, intro, scroll cue
 │       ├── Marquee.jsx       # Infinite capabilities ticker
@@ -45,7 +57,6 @@ portfolio/
 │       ├── Work.jsx          # Indexed project accordion (6 projects)
 │       ├── Recognition.jsx   # Awards + certifications table (ink section)
 │       ├── Contact.jsx       # CTA, copy-email, meta grid, giant wordmark, legal
-│       ├── SectionHeader.jsx # "(01)  About ........ Index / Profile" hairline row
 │       └── Reveal.jsx        # Polymorphic wrapper that applies useReveal
 ├── Architecture.md
 └── DesignSystem.md
@@ -135,6 +146,22 @@ npm run preview   # serve dist/ locally
 
 ## Extending
 
-- **New section:** add data to `profile.js`, create `components/X.jsx` using `<SectionHeader index="0n">` + `<Reveal>`, mount it in `App.jsx`, and add a link in `Nav.jsx`'s `links` array.
+- **New section:** add data to `profile.js`, create `components/X.jsx` using `<Reveal>`, mount it in `App.jsx`, and add a link in `Nav.jsx`'s `links` array.
 - **Project images:** add `image` to a project in `profile.js`, put the file in `public/work/`, and render it inside `.work__lede`.
 - **Dark mode:** implemented. The `[data-theme="dark"]` block in `semantic.css` re-points the L1 roles; see DesignSystem.md → Color & token architecture.
+
+
+## Project prototypes
+
+Each project in `profile.js` has a `prototype` slug that matches a folder in `src/projects/`. Clicking **Try the prototype** in the Work accordion opens `PrototypeDialog`, which lazy-loads that folder's `index.jsx` (so Radix/shadcn never touch the main bundle until used).
+
+Folder convention:
+
+```
+src/projects/<slug>/
+├── index.jsx     # default export: the prototype UI
+├── logic.js      # pure functions (scoring, validation, access rules) — no React
+└── data.js       # sample data (only when needed)
+```
+
+Rules: logic stays pure and separate from UI; all data is clearly sample/illustrative (no invented client names, metrics or policy); the UI is built from `src/components/ui/*` and `projects/shared/ui.jsx`; colours go through the token layers (see `DesignSystem.md`). To add a prototype: create the folder, register it in `projects/index.js`, and set `prototype` on the project in `profile.js`.

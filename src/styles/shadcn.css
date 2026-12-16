@@ -1,0 +1,45 @@
+/* ==========================================================================
+   shadcn/ui ↔ design system bridge (Tailwind v4).
+   - No Tailwind preflight: the site keeps its own reset in index.css.
+   - Imported WITHOUT cascade layers on purpose: index.css's element rules
+     (e.g. `button { background: none }`) would otherwise beat utilities.
+   - shadcn colour names resolve to L2 `--ui-*` tokens only — never L0/L1 or hex.
+   ========================================================================== */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';
+@import 'tw-animate-css';
+
+/* Drop Tailwind's default palette: it reuses the L0 primitive names and would
+   overwrite the L0 primitives. Only the bridge colours below exist. */
+@theme inline {
+  --color-*: initial;
+  --font-*: initial; /* site fonts live in tokens.css */
+
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-background);
+  --color-card-foreground: var(--ui-foreground);
+  --color-popover: var(--ui-background);
+  --color-popover-foreground: var(--ui-foreground);
+  --color-primary: var(--ui-primary-background);
+  --color-primary-foreground: var(--ui-primary-text);
+  --color-secondary: var(--ui-muted-background);
+  --color-secondary-foreground: var(--ui-foreground);
+  --color-muted: var(--ui-muted-background);
+  --color-muted-foreground: var(--ui-muted-text);
+  --color-accent: var(--ui-accent-background);
+  --color-accent-foreground: var(--ui-accent-text);
+  --color-destructive: var(--ui-destructive);
+  --color-destructive-foreground: var(--ui-destructive-text);
+  --color-success: var(--ui-success);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-input-border);
+  --color-ring: var(--ui-ring);
+  --color-overlay: var(--ui-overlay);
+  --color-highlight: var(--lab-highlight);
+}
+
+/* Default hairline colour for anything shadcn-styled (replaces preflight's). */
+:where([data-slot], [data-slot] *, .lab, .lab *) {
+  border-color: var(--ui-border);
+}

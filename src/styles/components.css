@@ -26,8 +26,6 @@
   --section-ink-background: var(--surface-dark);
   --section-ink-text: var(--text-primary);
 
-  /* Section header */
-  --section-header-border: var(--border-strong);
 
   /* Nav */
   --nav-scrolled-background: var(--surface-1);
@@ -88,6 +86,26 @@
   --work-icon-default-border: var(--border-strong);
   --work-icon-open-background: var(--surface-inverse);
   --work-icon-open-text: var(--text-inverse);
+
+  /* UI kit (shadcn) — read by the Tailwind theme in shadcn.css */
+  --ui-background: var(--surface-1);
+  --ui-foreground: var(--text-primary);
+  --ui-muted-background: var(--surface-2);
+  --ui-muted-text: var(--text-secondary);
+  --ui-border: var(--border-subtle);
+  --ui-input-border: var(--border-strong);
+  --ui-primary-background: var(--surface-inverse);
+  --ui-primary-text: var(--text-inverse);
+  --ui-accent-background: var(--surface-2);
+  --ui-accent-text: var(--text-primary);
+  --ui-ring: var(--border-focus);
+  --ui-overlay: var(--surface-overlay);
+  --ui-success: var(--status-success);
+  --ui-destructive: var(--status-danger);
+  --ui-destructive-text: var(--text-on-accent);
+
+  /* Prototype lab (project demos) */
+  --lab-highlight: var(--text-accent);
 
   /* Contact / footer */
   --contact-border: var(--border-subtle);

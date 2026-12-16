@@ -1,13 +1,10 @@
 import { experience, projects } from '../data/profile'
-import SectionHeader from './SectionHeader'
 import Reveal from './Reveal'
 
 /** Career timeline: one card per employer, linking out to the projects shipped there. */
 export default function Experience() {
   return (
     <section className="section container" id="experience">
-      <SectionHeader index="02" label="Experience" aside="2023 — Now" />
-
       <ol className="exp">
         {experience.map((job, i) => {
           const shipped = projects.filter((p) => p.org === job.company)

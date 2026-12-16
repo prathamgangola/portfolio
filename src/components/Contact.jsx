@@ -18,11 +18,6 @@ export default function Contact() {
   return (
     <footer className="contact section--ink" id="contact">
       <div className="container">
-        <div className="section-header">
-          <span className="mono">(04)</span>
-          <span className="mono">Contact</span>
-        </div>
-
         <Reveal as="h2" className="contact__title display">
           Let’s build <span className="serif-italic">something</span> reliable.
         </Reveal>

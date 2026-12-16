@@ -47,6 +47,7 @@ export const experience = [
 export const projects = [
   {
     id: '01',
+    prototype: 'cybersecurity-platform', // folder under src/projects/
     title: 'Enterprise Cybersecurity Management Platform',
     org: 'HCLTech',
     period: '2025 — Now',
@@ -63,6 +64,7 @@ export const projects = [
   },
   {
     id: '02',
+    prototype: 'coe-loan-scoring', // folder under src/projects/
     title: 'COE 2.0',
     org: 'Newgen Software',
     period: '2024 — 2025',
@@ -77,6 +79,7 @@ export const projects = [
   },
   {
     id: '03',
+    prototype: 'onboarding-portal', // folder under src/projects/
     title: 'Global Customer Onboarding Portal',
     org: 'Newgen Software',
     period: '2024',
@@ -90,6 +93,7 @@ export const projects = [
   },
   {
     id: '04',
+    prototype: 'credit-scoring', // folder under src/projects/
     title: 'Credit Scoring Module',
     org: 'Newgen Software',
     period: '2023',
