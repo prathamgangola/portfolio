@@ -190,6 +190,9 @@ Contrast: text-primary/surface-1 ≈ 16:1 and text-secondary/surface-1 ≈ 7:1 i
 
 ## Components
 
+### Section titles
+Each section opens with an `h2.section-title.display` in the form "Things I’ve *built*": grotesk with one *Instrument Serif italic* word. There are no mono index rows.
+
 ### Nav
 Fixed, 64px tall, transparent at the top. After 40px of scroll it becomes a translucent blurred paper (`backdrop-filter`). It has three zones: logo (`pg` italic + mono name), centred location and live clock, and right-aligned links. Links use **link-roll**: on hover the mono label slides up and an italic serif copy rolls in. A 1px ink progress bar runs along the bottom edge. On mobile, a "Menu" button opens a sheet of large numbered links.
 
@@ -239,7 +242,8 @@ The full name at viewport width, set at `-0.06em` tracking, with the surname in 
 - Hero lines rise at a 120ms base delay plus 110ms per line. The hero foot fades in at 800ms.
 - Scroll reveals translate up 28px and fade in, once, with 50–80ms stagger between siblings.
 - Only `transform` and `opacity` are animated, except the accordion's `grid-template-rows`.
-- `prefers-reduced-motion` removes all of it.
+- Theme switch: the new theme is revealed through a circle mask (`clip-path: circle()`) growing from the toggle button over 1100ms with `--ease-out`, using the View Transitions API. This is the one other exception to the transform/opacity rule. Browsers without the API switch instantly.
+- `prefers-reduced-motion` removes all of it (the theme switches instantly).
 
 ---
 

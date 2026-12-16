@@ -5,6 +5,10 @@ import Reveal from './Reveal'
 export default function Experience() {
   return (
     <section className="section container" id="experience">
+      <Reveal as="h2" className="section-title display">
+        Where I’ve <span className="serif-italic">worked</span>
+      </Reveal>
+
       <ol className="exp">
         {experience.map((job, i) => {
           const shipped = projects.filter((p) => p.org === job.company)

@@ -4,6 +4,10 @@ import Reveal from './Reveal'
 export default function About() {
   return (
     <section className="section container" id="about">
+      <Reveal as="h2" className="section-title display">
+        A bit <span className="serif-italic">about</span> me
+      </Reveal>
+
       <div className="grid-12 about">
         <Reveal className="about__label">
           <p className="mono muted">Currently</p>

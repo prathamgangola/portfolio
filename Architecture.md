@@ -50,6 +50,7 @@ portfolio/
 │       ├── ui/               # shadcn components (button, dialog, tabs, select…), tuned to the design system
 │       ├── PrototypeDialog.jsx  # "Try the prototype" pill + Dialog hosting a lazy prototype
 │       ├── Nav.jsx           # Fixed header, live clock, roll-links, mobile sheet, progress bar
+│       ├── ThemeToggle.jsx   # Light/dark switch; circle-mask reveal via View Transitions (instant fallback)
 │       ├── Hero.jsx          # Masked line-by-line headline, intro, scroll cue
 │       ├── Marquee.jsx       # Infinite capabilities ticker
 │       ├── About.jsx         # Statement copy + stat row
@@ -146,7 +147,7 @@ npm run preview   # serve dist/ locally
 
 ## Extending
 
-- **New section:** add data to `profile.js`, create `components/X.jsx` using `<Reveal>`, mount it in `App.jsx`, and add a link in `Nav.jsx`'s `links` array.
+- **New section:** add data to `profile.js`, create `components/X.jsx` using a `<Reveal as="h2" className="section-title display">` title (one serif-italic word) + `<Reveal>`, mount it in `App.jsx`, and add a link in `Nav.jsx`'s `links` array.
 - **Project images:** add `image` to a project in `profile.js`, put the file in `public/work/`, and render it inside `.work__lede`.
 - **Dark mode:** implemented. The `[data-theme="dark"]` block in `semantic.css` re-points the L1 roles; see DesignSystem.md → Color & token architecture.
 

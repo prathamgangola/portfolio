@@ -424,6 +424,10 @@ ul, ol { list-style: none; }
   .hero__intro, .hero__scroll { grid-column: 1 / -1; justify-self: start; }
 }
 
+/* Theme switch: circle mask reveal (View Transitions API; clip-path is animated from ThemeToggle.jsx). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

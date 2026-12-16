@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 const getTheme = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 
@@ -20,10 +21,31 @@ export default function ThemeToggle() {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  const toggle = () => {
+  const toggle = (e) => {
     const next = theme === 'dark' ? 'light' : 'dark'
     localStorage.setItem('theme', next)
-    setTheme(next)
+
+    const canAnimate = document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!canAnimate) return setTheme(next)
+
+    // Circle mask reveal: the new theme grows from the button until it covers the viewport.
+    const r = e.currentTarget.getBoundingClientRect()
+    const x = r.left + r.width / 2
+    const y = r.top + r.height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+
+    document.documentElement.classList.add('theme-switching')
+    const transition = document.startViewTransition(() => {
+      document.documentElement.dataset.theme = next
+      flushSync(() => setTheme(next))
+    })
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 1100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' },
+      )
+    })
+    transition.finished.finally(() => document.documentElement.classList.remove('theme-switching'))
   }
 
   const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
