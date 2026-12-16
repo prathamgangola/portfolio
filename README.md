@@ -8,4 +8,5 @@ npm run dev
 ```
 
 - All copy lives in `src/data/profile.js`.
+- In dev, **Alt/Option+click** any element to open its source in your editor (LocatorJS).
 - See [Architecture.md](./Architecture.md) and [DesignSystem.md](./DesignSystem.md).

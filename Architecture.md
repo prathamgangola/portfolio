@@ -12,12 +12,14 @@ A single-page React portfolio for **Pratham Singh Gangola**, built with Vite. It
 | Motion | CSS transitions/keyframes + `IntersectionObserver` | Editorial motion without shipping GSAP / Framer Motion |
 | Fonts | Google Fonts: Inter Tight, Instrument Serif, JetBrains Mono | See `DesignSystem.md` |
 | Lint | oxlint (from the Vite template) | Fast, zero-config |
+| Dev tooling | LocatorJS (React, data-id mode) | Alt/Option+click any element in the browser to open its source. Dev server only |
 
 ## Folder structure
 
 ```
 portfolio/
 ├── index.html                # <head>: meta, fonts, title
+├── vite.config.js            # React plugin + LocatorJS Babel plugin (dev only)
 ├── public/favicon.svg        # "pg" monogram
 ├── src/
 │   ├── main.jsx              # Entry: imports tokens.css → index.css → <App/>
@@ -101,6 +103,19 @@ data/profile.js  ──import──▶  components  ──render──▶  DOM
 - About 74 kB gzipped JS (almost entirely React), about 4 kB gzipped CSS, and no images.
 - Animations touch only `transform`/`opacity`, except the accordion's `grid-template-rows`.
 - Fonts load with `display=swap` and `preconnect`.
+
+## Dev tooling: LocatorJS
+
+[LocatorJS](https://www.locatorjs.com/install/react-data-id) is set up in **React data-id mode**. While `npm run dev` is running, hold **Alt** (**Option** on macOS) and click any element on the page. Your editor opens at the component that rendered it.
+
+| Piece | Where | What it does |
+|---|---|---|
+| `@locator/babel-jsx` | `vite.config.js`, through `@rolldown/plugin-babel` | Adds `data-locatorjs-id` to every JSX element and records source locations in `window.__LOCATOR_DATA__` |
+| `@locator/runtime` | `src/main.jsx`, dynamic import inside `if (import.meta.env.DEV)` | Draws the Alt+hover overlay and opens the editor on click |
+
+- **Why `@rolldown/plugin-babel`:** `@vitejs/plugin-react` v6 (Vite 8) no longer runs Babel itself. Babel plugins are added as a separate Vite plugin.
+- **Development only:** the Babel plugin is added only when `command === 'serve'`, and the runtime import is removed from production builds. `npm run build` output, and therefore Vercel, has no LocatorJS code or attributes.
+- **Choosing the editor:** click **Settings** on the LocatorJS panel (bottom-left while Alt is held). VS Code is the default.
 
 ## Scripts
 
