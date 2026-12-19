@@ -197,7 +197,7 @@ Each section opens with an `h2.section-title.display` in the form "Things I’ve
 Fixed, 64px tall, transparent at the top. After 40px of scroll it becomes a translucent blurred paper (`backdrop-filter`). It has three zones: logo (`pg` italic + mono name), centred location and live clock, and right-aligned links. Links use **link-roll**: on hover the mono label slides up and an italic serif copy rolls in. A 1px ink progress bar runs along the bottom edge. On mobile, a "Menu" button opens a sheet of large numbered links.
 
 ### Hero
-A mono meta bar with a hairline, then a four-line headline. Each line is masked and rises in with a stagger. Lines alternate grotesk and italic serif with offset indents. The final line is right-aligned and set in the accent. The foot holds a lede on the left and a circular ↓ scroll cue on the right.
+A mono meta bar with a hairline, then a four-line headline. Each line is masked and rises in with a stagger. Lines alternate grotesk and italic serif with offset indents. The final line is right-aligned and set in the accent. The foot holds a lede with a ghost **Download CV ↓** pill beneath it on the left (ghost, so the accent stays used once per screen), and a circular ↓ scroll cue on the right. The same ghost pill sits in the footer next to the email actions; on phones both stack and fill the width.
 
 ### Stat
 Mono label on top, huge display figure at the bottom, vertical hairline dividers.

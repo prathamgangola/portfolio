@@ -13,6 +13,7 @@ export const profile = {
   email: 'prathamgangola121@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pratham-gangola-3ba16a219',
   available: true,
+  resume: { file: 'Pratham_Gangola_Resume.pdf', label: 'Download CV' }, // lives in public/
   headline: ['Engineering', 'enterprise systems', 'that quietly', 'just work.'],
   intro:
     'Specialist at HCLTech, building a license system, an AI agent that builds dashboards from plain-language requests, and client-aware access control for an enterprise cybersecurity platform. Before that, three years at Newgen shipping credit-scoring and onboarding systems for banks.',

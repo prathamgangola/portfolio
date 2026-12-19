@@ -22,6 +22,7 @@ portfolio/
 ├── index.html                # <head>: meta, fonts, title
 ├── vite.config.js            # React plugin + LocatorJS Babel plugin (dev only)
 ├── public/favicon.svg        # "pg" monogram
+├── public/Pratham_Gangola_Resume.pdf  # CV served by the Download CV buttons (Hero + footer); source in ../resume/
 ├── src/
 │   ├── main.jsx              # Entry: imports primitives → semantic → components → tokens → index.css → <App/>
 │   ├── App.jsx               # Page composition (section order)
@@ -53,7 +54,7 @@ portfolio/
 │       ├── CaseStudy.jsx     # One page per project: role, team, approach, outcome + inline prototype
 │       ├── Nav.jsx           # Fixed header, live clock, roll-links, mobile sheet, progress bar
 │       ├── ThemeToggle.jsx   # Light/dark switch; circle-mask reveal via View Transitions (instant fallback)
-│       ├── Hero.jsx          # Masked line-by-line headline, intro, scroll cue
+│       ├── Hero.jsx          # Masked line-by-line headline, intro, Download CV button, scroll cue
 │       ├── About.jsx         # Statement copy + label column (role, education, stack, certifications)
 │       ├── Experience.jsx    # Role list (HCLTech, Newgen)
 │       ├── Work.jsx          # Indexed project accordion (5 projects)

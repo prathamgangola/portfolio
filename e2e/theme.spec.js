@@ -58,3 +58,16 @@ test('each project has one call to action on the work list', async ({ page }) =>
     await expect(row.locator('.work__demo .pill')).toHaveCount(1)
   }
 })
+
+test('CV download is offered in the hero and the footer and the file is served', async ({ page, request }) => {
+  await page.goto('/')
+  const links = page.getByRole('link', { name: /Download CV/ })
+  await expect(links).toHaveCount(2)
+  for (const l of await links.all()) {
+    await expect(l).toHaveAttribute('href', /Pratham_Gangola_Resume\.pdf$/)
+    await expect(l).toHaveAttribute('download', '')
+  }
+  const res = await request.get('/Pratham_Gangola_Resume.pdf')
+  expect(res.status()).toBe(200)
+  expect(res.headers()['content-type']).toContain('pdf')
+})

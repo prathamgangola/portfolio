@@ -26,7 +26,13 @@ export default function Hero() {
       </h1>
 
       <div className="hero__foot">
-        <p className="hero__intro lede">{profile.intro}</p>
+        <div className="hero__intro">
+          <p className="lede">{profile.intro}</p>
+          <a className="pill pill--ghost hero__cta" href={`${import.meta.env.BASE_URL}${profile.resume.file}`} download>
+            <span>{profile.resume.label}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
         <a href="#work" className="hero__scroll mono" aria-label="Scroll to selected work">
           <span>Selected work</span>
           <span className="hero__arrow" aria-hidden="true">↓</span>

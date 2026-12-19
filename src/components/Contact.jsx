@@ -33,6 +33,10 @@ export default function Contact() {
             <span>{profile.email}</span>
             <span aria-hidden="true">↗</span>
           </a>
+          <a className="pill pill--ghost" href={`${import.meta.env.BASE_URL}${profile.resume.file}`} download>
+            <span>{profile.resume.label}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
           <button className="pill pill--ghost mono" onClick={copy} aria-live="polite">
             {copyStatus === 'copied' ? 'Copied ✓' : 'Copy email'}
           </button>

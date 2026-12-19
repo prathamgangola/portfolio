@@ -228,6 +228,7 @@ ul, ol { list-style: none; }
   opacity: 0; animation: fade 1s var(--ease-out) 0.8s forwards;
 }
 .hero__intro { grid-column: 1 / span 5; color: var(--hero-intro-text); max-width: 46ch; }
+.hero__cta { margin-top: var(--space-5); }
 .hero__scroll {
   grid-column: 11 / span 2; justify-self: end;
   display: flex; align-items: center; gap: var(--space-3);
