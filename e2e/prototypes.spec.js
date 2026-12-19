@@ -135,7 +135,11 @@ test('copy data: changing one identifier fails the lookup and copies nothing', a
   await d.getByRole('button', { name: 'Use RL-300218 for the lookup' }).click()
   await d.locator('#cd-age').fill('35') // the record says 34
   await d.getByRole('button', { name: 'Copy data' }).click()
-  await expect(d.getByTestId('copy-status')).toContainText('No earlier application matches')
+  const popup = page.getByRole('dialog')
+  await expect(popup).toContainText('No related information was found for this customer with loan number RL-300218')
+  await popup.getByRole('button', { name: 'OK' }).click()
+  await expect(popup).toHaveCount(0)
+  await expect(d.getByTestId('copy-status')).toContainText('No related information was found')
   await expect(d.getByLabel('Employer')).toHaveValue('')
   await expect(d.locator('[data-testid^=copied-]')).toHaveCount(0)
 })

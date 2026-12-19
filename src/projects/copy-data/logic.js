@@ -64,6 +64,8 @@ export function documentChecklist(carried) {
 /**
  * Copy flow as an explicit state machine.
  *   idle | invalid | not_found | matched  --copy-->  invalid | not_found | matched
+ * A not_found result also opens a notice (the pop-up), which `dismiss` closes. One identifier
+ * combination can only ever match one earlier application, so there is no "several matches" state.
  * `copied` lists the fields still holding copied values; editing a field removes it.
  */
 export const INITIAL_COPY = {
@@ -71,6 +73,8 @@ export const INITIAL_COPY = {
   query: EMPTY_QUERY,
   errors: {},
   source: null,
+  notice: false,
+  searchedLoanNo: '',
   form: EMPTY_FORM,
   copied: [],
   documents: [],
@@ -87,13 +91,14 @@ export function copyReducer(state, action, records = SOURCE_APPLICATIONS) {
     }
     case 'copy': {
       const errors = validateLookup(state.query)
-      if (Object.keys(errors).length) return { ...state, status: 'invalid', errors }
+      if (Object.keys(errors).length) return { ...state, status: 'invalid', errors, notice: false }
       const hit = findApplication(state.query, records)
-      if (!hit) return { ...state, status: 'not_found', errors: {}, source: null, form: EMPTY_FORM, copied: [], documents: [] }
+      if (!hit) return { ...state, status: 'not_found', errors: {}, source: null, notice: true, searchedLoanNo: state.query.loanNo.trim(), form: EMPTY_FORM, copied: [], documents: [] }
       return {
         ...state,
         status: 'matched',
         errors: {},
+        notice: false,
         source: { unit: hit.unit, loanNo: hit.loanNo, applicationNo: hit.applicationNo },
         form: { ...EMPTY_FORM, ...hit.data },
         copied: Object.keys(hit.data),
@@ -102,6 +107,8 @@ export function copyReducer(state, action, records = SOURCE_APPLICATIONS) {
     }
     case 'field':
       return { ...state, form: { ...state.form, [action.key]: action.value }, copied: state.copied.filter((k) => k !== action.key) }
+    case 'dismiss':
+      return { ...state, notice: false }
     case 'reset':
       return INITIAL_COPY
     default:

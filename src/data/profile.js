@@ -257,6 +257,7 @@ export const projects = [
       'Finds the right record from a combination of identifiers: loan number, name, age, unique ID and the earlier application number.',
       'A SQL stored procedure fetches the matching data from the source tables when the button is pressed.',
       'Documents attached to the earlier application are carried over too.',
+      'If nothing matches, staff get a message that no related information was found for that customer and loan number.',
       'Shipped and in use in the banking sector.',
     ],
     caseStudy: {
@@ -271,6 +272,7 @@ export const projects = [
         'Wrote the front-end validation in JavaScript, so the identifying details are checked in the UI before anything is fetched.',
         'Triggered a SQL stored procedure on the button press, which reads the matching columns from the source tables.',
         'Carried over the documents attached to the earlier application, so they do not have to be collected again.',
+        'Handled the no-match case: if nothing is found, a message tells staff that no related information was found for that customer with that loan number, and nothing is copied.',
       ],
       approach: [
         { title: 'Start from the manual step', text: 'Staff were asking another unit for a customer\u2019s details, or entering them by hand and double-checking them. The feature replaces that with one action.' },
@@ -279,7 +281,7 @@ export const projects = [
         { title: 'Fetch in the database', text: 'Pressing Copy runs a stored procedure that reads the relevant columns from the respective tables and returns them to populate the form, along with the earlier application\u2019s documents.' },
       ],
       decisions: [
-        'Use a combination of identifiers rather than a single key, so that the record being copied is the right customer\u2019s.',
+        'Use a combination of identifiers rather than a single key. The combination pins down one earlier application, so a lookup returns one record or none, never several.',
         'Do the fetch in a stored procedure, so the data access stays in the database and the UI only receives what it needs to fill the form.',
       ],
       outcome:

@@ -2,6 +2,7 @@ import { useReducer } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Field, LabSection, SampleNotice, Status } from '../shared/ui'
 import { SOURCE_APPLICATIONS } from './data'
 import { FORM_FIELDS, INITIAL_COPY, LOOKUP_FIELDS, copyReducer, documentChecklist } from './logic'
@@ -9,13 +10,13 @@ import { FORM_FIELDS, INITIAL_COPY, LOOKUP_FIELDS, copyReducer, documentChecklis
 const STATUS_TEXT = {
   idle: 'Enter the earlier application’s details, then press Copy data.',
   invalid: 'Check the highlighted details. Nothing was fetched.',
-  not_found: 'No earlier application matches this exact combination. Nothing was copied.',
+  not_found: 'No related information was found for this customer. Nothing was copied.',
 }
 
 /** Prototype: Copy Data (Newgen Software). Pre-populate a new application from an earlier one. */
 export default function CopyData() {
   const [state, dispatch] = useReducer((s, a) => copyReducer(s, a), INITIAL_COPY)
-  const { status, query, errors, source, form, copied, documents } = state
+  const { status, query, errors, source, notice, searchedLoanNo, form, copied, documents } = state
   const checklist = documentChecklist(documents)
   const carried = checklist.filter((d) => d.carried).length
 
@@ -29,9 +30,21 @@ export default function CopyData() {
     <div className="grid gap-6">
       <SampleNotice>Illustrative prototype · sample customers and records · not a bank’s system</SampleNotice>
 
+      <Dialog open={notice} onOpenChange={(open) => !open && dispatch({ type: 'dismiss' })}>
+        <DialogContent className="lab max-w-md">
+          <DialogTitle>No related information found</DialogTitle>
+          <DialogDescription>
+            No related information was found for this customer with loan number {searchedLoanNo}. Check the details and try again.
+          </DialogDescription>
+          <div className="lab-actions flex justify-end">
+            <Button onClick={() => dispatch({ type: 'dismiss' })}>OK</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="grid content-start gap-8">
-          <LabSection title="Collections · find the earlier application" hint="All six details must match one earlier application. Change any one and the lookup fails.">
+          <LabSection title="Collections · find the earlier application" hint="All six details must match one earlier application. Change any one and nothing is found.">
             <form
               className="grid gap-5"
               onSubmit={(e) => { e.preventDefault(); dispatch({ type: 'copy' }) }}
