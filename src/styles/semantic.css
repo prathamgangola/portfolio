@@ -1,5 +1,5 @@
 /* ==========================================================================
-   L1 — Semantic tokens
+   L1 - Semantic tokens
    Name = role, value = an L0 primitive. This is the ONLY layer that points at
    primitives, and the only layer that changes between themes.
    See DesignSystem.md → "Token architecture".
@@ -7,7 +7,7 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces — 1 = page, 2 = raised/hover, 3 = pressed/strongest */
+  /* Surfaces - 1 = page, 2 = raised/hover, 3 = pressed/strongest */
   --surface-1: var(--color-neutral-50);
   --surface-2: var(--color-neutral-100);
   --surface-3: var(--color-neutral-200);
@@ -37,7 +37,7 @@
   --chrome-theme-color: var(--color-neutral-50);
 }
 
-/* Dark theme — set via data-theme on <html>. Only L1 values change. */
+/* Dark theme - set via data-theme on <html>. Only L1 values change. */
 :root[data-theme='dark'] {
   color-scheme: dark;
 

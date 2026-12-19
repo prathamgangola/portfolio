@@ -6,7 +6,7 @@ import { Field, LabSection, Status } from '../shared/ui'
 import { ROLES, SEED_DASHBOARDS, USERS } from './data'
 import { accessFor } from './logic'
 
-/** Role- and user/agent-based dashboard access — switch identity and edit the rules live. */
+/** Role- and user/agent-based dashboard access - switch identity and edit the rules live. */
 export default function AccessControl() {
   const [dashboards, setDashboards] = useState(SEED_DASHBOARDS)
   const [userId, setUserId] = useState(USERS[2].id)

@@ -9,7 +9,7 @@ import { assistantReply, builderReducer } from './logic'
 
 const SUGGESTIONS = ['Add endpoint health', 'Remove threat alerts', 'Switch to executive', 'Help']
 
-/** Decorative placeholder visuals — no data values, just the shape of each widget type. */
+/** Decorative placeholder visuals - no data values, just the shape of each widget type. */
 function WidgetPreview({ kind }) {
   if (kind === 'bars')
     return (
@@ -43,7 +43,7 @@ export default function DashboardBuilder() {
     {
       persona: PERSONAS[0].id,
       widgets: PERSONAS[0].widgets,
-      chat: [{ from: 'bot', text: 'Hi — I can help build this dashboard. Try “add compliance posture”.' }],
+      chat: [{ from: 'bot', text: 'Hi - I can help build this dashboard. Try “add compliance posture”.' }],
     },
   )
   const [draft, setDraft] = useState('')
@@ -71,7 +71,7 @@ export default function DashboardBuilder() {
           </div>
         }>
           {widgets.length === 0 ? (
-            <p className="border border-dashed p-8 text-center text-sm text-muted-foreground">Empty canvas — add a widget below or ask the assistant.</p>
+            <p className="border border-dashed p-8 text-center text-sm text-muted-foreground">Empty canvas - add a widget below or ask the assistant.</p>
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2" data-testid="canvas">
               {widgets.map((id) => {
@@ -100,7 +100,7 @@ export default function DashboardBuilder() {
         </LabSection>
       </div>
 
-      <LabSection title="Assistant" hint="A scripted stand-in for the AI chatbot — it recognises a few intents and acts on the canvas. It is not a language model.">
+      <LabSection title="Assistant" hint="A scripted stand-in for the AI chatbot - it recognises a few intents and acts on the canvas. It is not a language model.">
         <div className="grid gap-4">
           <ol className="grid max-h-64 gap-3 overflow-y-auto pr-1 text-sm" aria-live="polite" data-testid="chat-log">
             {chat.map((m, i) => (

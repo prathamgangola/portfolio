@@ -1,4 +1,4 @@
-# Portfolio — Claude instructions
+# Portfolio - Claude instructions
 
 React + Vite single-page portfolio. Full docs: `DesignSystem.md` (design) and `Architecture.md` (structure). Content comes only from `src/data/profile.js` (the CV); never invent facts or metrics.
 

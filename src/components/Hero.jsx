@@ -27,7 +27,6 @@ export default function Hero() {
 
       <div className="hero__foot">
         <div className="hero__intro">
-          <p className="lede">{profile.intro}</p>
           <a className="pill pill--ghost hero__cta" href={`${import.meta.env.BASE_URL}${profile.resume.file}`} download>
             <span>{profile.resume.label}</span>
             <span aria-hidden="true">↓</span>

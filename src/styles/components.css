@@ -1,5 +1,5 @@
 /* ==========================================================================
-   L2 — Component tokens
+   L2 - Component tokens
    Name = {component}-{part}-{state}-{property}. Value = an L1 semantic token.
    index.css reads ONLY these (or L1 for generic page-level roles); it never
    touches L0 primitives or raw colors.
@@ -37,13 +37,13 @@
   --theme-toggle-hover-background: var(--surface-inverse);
   --theme-toggle-hover-text: var(--text-inverse);
 
-  /* Button — primary */
+  /* Button - primary */
   --button-primary-default-background: var(--surface-accent);
   --button-primary-default-text: var(--text-on-accent);
   --button-primary-hover-background: var(--surface-accent);
   --button-primary-hover-text: var(--text-on-accent);
 
-  /* Button — ghost */
+  /* Button - ghost */
   --button-ghost-default-background: transparent;
   --button-ghost-default-text: var(--text-primary);
   --button-ghost-default-border: var(--border-strong);
@@ -87,7 +87,7 @@
   --work-icon-open-background: var(--surface-inverse);
   --work-icon-open-text: var(--text-inverse);
 
-  /* UI kit (shadcn) — read by the Tailwind theme in shadcn.css */
+  /* UI kit (shadcn) - read by the Tailwind theme in shadcn.css */
   --ui-background: var(--surface-1);
   --ui-foreground: var(--text-primary);
   --ui-muted-background: var(--surface-2);

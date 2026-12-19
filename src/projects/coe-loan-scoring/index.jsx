@@ -22,7 +22,7 @@ const START = {
   deviations: 0,
 }
 
-/** Prototype: COE 2.0 — dynamic loan scoring and STLA classification (Newgen Software). */
+/** Prototype: COE 2.0 - dynamic loan scoring and STLA classification (Newgen Software). */
 export default function CoeLoanScoring() {
   const [app, setApp] = useState(START)
   const [weights, setWeights] = useState(DEFAULT_WEIGHTS)
@@ -47,7 +47,7 @@ export default function CoeLoanScoring() {
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Bureau score" value={app.bureau === 0 ? 'none' : app.bureau} className="sm:col-span-2">
                 <Slider aria-label="Bureau score" min={0} max={900} step={1} value={[app.bureau]} onValueChange={([v]) => set('bureau')(v)} />
-                <p className="text-xs text-muted-foreground">Drag to 0 to simulate no bureau record — its weight is reallocated.</p>
+                <p className="text-xs text-muted-foreground">Drag to 0 to simulate no bureau record - its weight is reallocated.</p>
               </Field>
               <Field label="Loan amount (₹)" htmlFor="coe-amount">
                 <Input id="coe-amount" type="number" min={0} step={10000} value={app.amount} onChange={(e) => set('amount')(num(e.target.value))} />
@@ -150,7 +150,7 @@ export default function CoeLoanScoring() {
             </div>
             <ul className="mt-4 grid gap-2 text-sm" data-testid="dispatch-log">
               {run.log.map((d) => (
-                <li key={d.stage} className="border-l-2 border-highlight pl-3"><span className="mono">{d.stage}</span> — {d.text}</li>
+                <li key={d.stage} className="border-l-2 border-highlight pl-3"><span className="mono">{d.stage}</span> - {d.text}</li>
               ))}
             </ul>
           </LabSection>

@@ -21,7 +21,7 @@ export default function About() {
           {certifications.map((c) => (
             <p key={c.name}>
               {c.name}
-              <span className="muted"> — {c.issuer}, {c.issued}</span>
+              <span className="muted"> - {c.issuer}, {c.issued}</span>
             </p>
           ))}
         </Reveal>

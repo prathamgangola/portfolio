@@ -30,7 +30,7 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     // LocatorJS (React, data-id mode): tags JSX with data-locatorjs-id so
     // Alt/Option+click in the browser opens the component's source.
-    // Dev server only — production builds are untouched.
+    // Dev server only - production builds are untouched.
     command === 'serve' &&
       babel({
         plugins: [[locatorForWindows, { env: 'development', dataAttribute: 'id' }]],

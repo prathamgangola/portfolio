@@ -14,7 +14,7 @@ export const WIDGET_CATALOG = [
   { id: 'activity', label: 'User activity', kind: 'line' },
 ]
 
-// Client-specific personas — in the real product these come from API docs,
+// Client-specific personas - in the real product these come from API docs,
 // business requirements and customer use cases. Here they are generic examples.
 export const PERSONAS = [
   { id: 'soc', name: 'SOC analyst', widgets: ['threats', 'incidents', 'endpoints'] },

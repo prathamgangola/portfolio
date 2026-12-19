@@ -5,6 +5,7 @@ const SLUGS = {
   'Dashboard Builder Agent': 'dashboard-builder-agent',
   'Dashboard Access': 'rbac-dashboard-improvements',
   'COE 2.0 & Credit Scoring': 'coe-credit-scoring',
+  'Copy Data': 'copy-data',
 }
 
 /** Open a project's case-study page and return its inline prototype. */
@@ -111,6 +112,47 @@ test('credit scoring: grade responds to income and loan-type weights', async ({ 
   await expect(d.getByTestId('risk-score')).not.toHaveText(before)
   await expect(d.getByTestId('grade')).toHaveText(/[AB]/)
   await expect(d.getByTestId('batch-row')).toHaveCount(5)
+})
+
+test('copy data: the full combination copies fields and documents, and tags them', async ({ page }) => {
+  const d = await openPrototype(page, 'Copy Data')
+  await expect(d.getByTestId('copy-status')).toContainText('Enter the earlier application')
+  await d.getByRole('button', { name: 'Use RL-300218 for the lookup' }).click()
+  await expect(d.getByTestId('procedure')).toHaveCSS('text-transform', 'none') // SQL keeps its case
+  await d.getByRole('button', { name: 'Copy data' }).click()
+  await expect(d.getByTestId('copy-status')).toContainText('Copied 8 fields and 3 of 3 documents')
+  await expect(d.getByLabel('Employer')).toHaveValue('Sample Employer Pvt Ltd')
+  await expect(d.getByTestId('copied-employer')).toBeVisible()
+  await expect(d.getByLabel('Collection case notes')).toHaveValue('') // never copied
+  await expect(d.locator('[data-testid=doc-row][data-carried=true]')).toHaveCount(3)
+  // editing a copied value drops its tag
+  await d.getByLabel('Employer').fill('Another Employer')
+  await expect(d.getByTestId('copied-employer')).toHaveCount(0)
+})
+
+test('copy data: changing one identifier fails the lookup and copies nothing', async ({ page }) => {
+  const d = await openPrototype(page, 'Copy Data')
+  await d.getByRole('button', { name: 'Use RL-300218 for the lookup' }).click()
+  await d.locator('#cd-age').fill('35') // the record says 34
+  await d.getByRole('button', { name: 'Copy data' }).click()
+  await expect(d.getByTestId('copy-status')).toContainText('No earlier application matches')
+  await expect(d.getByLabel('Employer')).toHaveValue('')
+  await expect(d.locator('[data-testid^=copied-]')).toHaveCount(0)
+})
+
+test('copy data: validates before fetching, and shows what is still to collect', async ({ page }) => {
+  const d = await openPrototype(page, 'Copy Data')
+  await d.getByRole('button', { name: 'Copy data' }).click()
+  await expect(d.getByTestId('copy-status')).toContainText('Nothing was fetched')
+  await expect(d.getByText('Required')).toHaveCount(6)
+  await d.getByRole('button', { name: 'Use RL-300305 for the lookup' }).click()
+  await d.getByLabel('Unique ID').fill('bad id')
+  await d.getByRole('button', { name: 'Copy data' }).click()
+  await expect(d.getByText('UID-0000-0000')).toBeVisible()
+  await d.getByLabel('Unique ID').fill('UID-1930-5521')
+  await d.getByRole('button', { name: 'Copy data' }).click()
+  await expect(d.getByTestId('copy-status')).toContainText('2 of 3 documents')
+  await expect(d.getByTestId('documents')).toContainText('still to collect')
 })
 
 test('inline prototype follows the theme through tokens', async ({ page }) => {

@@ -9,7 +9,7 @@
   --font-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* Type scale — fluid, clamp(min, preferred, max) */
+  /* Type scale - fluid, clamp(min, preferred, max) */
   --fs-mono: 0.75rem;
   --fs-body: 1rem;
   --fs-body-l: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
@@ -18,7 +18,7 @@
   --fs-h2: clamp(2.75rem, 1.6rem + 5vw, 6.5rem);
   --fs-hero: clamp(3rem, 0.5rem + 8.4vw, 10.5rem);
 
-  /* Spacing — defined in L0 (primitives.css) */
+  /* Spacing - defined in L0 (primitives.css) */
 
   /* Layout */
   --gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);

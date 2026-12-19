@@ -11,4 +11,5 @@ export const prototypes = {
   'coe-loan-scoring': lazy(() => import('./coe-loan-scoring')),
   'onboarding-portal': lazy(() => import('./onboarding-portal')),
   'credit-scoring': lazy(() => import('./credit-scoring')),
+  'copy-data': lazy(() => import('./copy-data')),
 }

@@ -85,7 +85,7 @@ export default function LicenseManager() {
                   <TableCell className="font-medium">{l.client}</TableCell>
                   <TableCell className="font-mono text-xs">{l.key}</TableCell>
                   <TableCell>
-                    <Switch checked={l.active} onCheckedChange={(v) => patch(l.id, { active: v })} aria-label={`Active — ${l.client}`} />
+                    <Switch checked={l.active} onCheckedChange={(v) => patch(l.id, { active: v })} aria-label={`Active - ${l.client}`} />
                   </TableCell>
                   <TableCell>
                     <div className="flex shrink-0 items-center gap-2">

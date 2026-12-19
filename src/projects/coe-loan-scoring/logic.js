@@ -1,6 +1,6 @@
 // Pure logic for the COE 2.0 prototype: a dynamic loan-scoring engine that
 // re-weights on the bureau score (and reallocates when it is zero), plus
-// STLA — Straight Through Loan Application — classification.
+// STLA - Straight Through Loan Application - classification.
 // Weights, scales and thresholds are adjustable samples, not the bank's rules.
 
 export const DEFAULT_WEIGHTS = { bureau: 50, banking: 30, affordability: 20 }
@@ -70,11 +70,11 @@ export const STAGES = ['Initiation', 'Submission', 'Decision']
 
 /** Template auto-dispatched at each stage. The decision template depends on STLA. */
 export function templateFor(stage, stla) {
-  if (stage === 0) return 'Application received — acknowledgement sent to the applicant'
-  if (stage === 1) return 'Submission confirmed — document checklist sent to the applicant'
+  if (stage === 0) return 'Application received - acknowledgement sent to the applicant'
+  if (stage === 1) return 'Submission confirmed - document checklist sent to the applicant'
   return stla
-    ? 'Straight-through — pre-approved offer issued without manual review'
-    : 'Referred — case routed to a credit officer with the failed rules attached'
+    ? 'Straight-through - pre-approved offer issued without manual review'
+    : 'Referred - case routed to a credit officer with the failed rules attached'
 }
 
 /**

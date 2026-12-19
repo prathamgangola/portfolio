@@ -3,7 +3,7 @@
    - No Tailwind preflight: the site keeps its own reset in index.css.
    - Imported WITHOUT cascade layers on purpose: index.css's element rules
      (e.g. `button { background: none }`) would otherwise beat utilities.
-   - shadcn colour names resolve to L2 `--ui-*` tokens only — never L0/L1 or hex.
+   - shadcn colour names resolve to L2 `--ui-*` tokens only - never L0/L1 or hex.
    ========================================================================== */
 @import 'tailwindcss/theme.css';
 @import 'tailwindcss/utilities.css';

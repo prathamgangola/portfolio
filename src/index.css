@@ -369,8 +369,8 @@ ul, ol { list-style: none; }
 .case__links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .case__facts {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--gutter);
-  margin-block: var(--space-8); padding-block: var(--space-4);
-  border-block: 1px solid var(--work-row-border);
+  margin: var(--space-8) 0 0; padding-block: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--work-row-border); /* the first .case__block draws the closing rule */
 }
 .case__fact dd { margin-top: var(--space-2); }
 .case__block { padding-block: var(--space-6); border-top: 1px solid var(--work-row-border); row-gap: var(--space-4); }

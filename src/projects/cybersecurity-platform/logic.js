@@ -30,12 +30,12 @@ export function validateLicense(license, today) {
     { id: 'active', label: 'License is active', ok: license.active },
     {
       id: 'expiry',
-      label: daysLeft > 0 ? `Within validity — ${daysLeft} day${daysLeft === 1 ? '' : 's'} left` : `Expired ${-daysLeft} day${daysLeft === -1 ? '' : 's'} ago`,
+      label: daysLeft > 0 ? `Within validity - ${daysLeft} day${daysLeft === 1 ? '' : 's'} left` : `Expired ${-daysLeft} day${daysLeft === -1 ? '' : 's'} ago`,
       ok: daysLeft > 0,
     },
     {
       id: 'users',
-      label: `Users within limit — ${license.users} of ${license.maxUsers}`,
+      label: `Users within limit - ${license.users} of ${license.maxUsers}`,
       ok: license.users <= license.maxUsers,
     },
   ]

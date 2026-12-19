@@ -10,7 +10,7 @@ The look draws on the shared sensibility of the four references: **indisea.com**
 |---|---|
 | Type-as-hero, huge tight display headlines | `--fs-hero` up to 10.5rem, `letter-spacing: -0.045em`, staggered line indents |
 | Mixing a neutral grotesk with an expressive serif | Inter Tight + *Instrument Serif italic* on alternating words and lines |
-| Catalogue / index feel | `(01)` section numbers, mono uppercase meta, `01 — 06` project index |
+| Catalogue / index feel | `(01)` section numbers, mono uppercase meta, `01 - 06` project index |
 | Hairline grids and quiet structure | 1px rules at 14% / 60% ink (`--border-subtle` / `--border-strong`); 12-column grid |
 | Restrained, warm palette | Off-white paper, near-black ink, a single orange accent |
 | Studio details | Live local-time clock, "open to conversations" status dot, giant footer wordmark |
@@ -43,7 +43,7 @@ L0 primitives.css  ──►  L1 semantic.css  ──►  L2 components.css  ─
 
 Check for leaks: `grep -rnE "color-(neutral|orange|green)|#[0-9a-f]{3,8}\b|rgba?\(" src | grep -v primitives.css` should return only `semantic.css` lines for the primitive pattern, and nothing else.
 
-### L0 — Primitives (`primitives.css`)
+### L0 - Primitives (`primitives.css`)
 
 Named hue + step. Lower = lighter. Never named by purpose.
 
@@ -70,7 +70,7 @@ Named hue + step. Lower = lighter. Never named by purpose.
 | Blue | *reserved* | Add steps here when a feature needs an info color |
 | Spacing | `--space-1` … `--space-10` | 4px base scale (see Spacing & layout) |
 
-### L1 — Semantic (`semantic.css`)
+### L1 - Semantic (`semantic.css`)
 
 Light is the default, always: the OS colour scheme is ignored, and dark applies only after the visitor uses the nav toggle. `:root[data-theme='dark']` re-points the same names, so **theming only ever edits this file.**
 
@@ -98,7 +98,7 @@ Light is the default, always: the OS colour scheme is ignored, and dark applies 
 
 **Ink sections** (`.section--ink`) stay dark in both themes. They remap `--surface-1`, `--surface-inverse`, `--text-*` and `--border-*` to the on-dark values, so the same component CSS reads correctly on either ground. This is why `components.css` declares its tokens on `:root, .section--ink`: they must re-resolve inside the remapped scope.
 
-### L2 — Component tokens (`components.css`)
+### L2 - Component tokens (`components.css`)
 
 Naming: `--{component}-{part}-{state}-{property}`, with the state omitted when there is only one.
 
@@ -175,7 +175,7 @@ Contrast: text-primary/surface-1 ≈ 16:1 and text-secondary/surface-1 ≈ 7:1 i
 
 ## Spacing & layout
 
-- **Where they live:** spacing tokens (`--space-*`) are defined in **L0** (`primitives.css`) itself — there is no semantic/component alias layer for spacing. Components use `--space-*` directly.
+- **Where they live:** spacing tokens (`--space-*`) are defined in **L0** (`primitives.css`) itself - there is no semantic/component alias layer for spacing. Components use `--space-*` directly.
 - **Base unit:** 4px. Tokens run from `--space-1` (4px) to `--space-9` (96px). `--space-10` is the fluid section padding (96 → 176px).
 - **Gutter:** `--gutter` (20 → 40px), used for both page padding and column gap.
 - **Grid:** `.grid-12` is 12 columns (named to avoid clashing with Tailwind’s `grid` utility). Typical splits:
@@ -197,7 +197,7 @@ Each section opens with an `h2.section-title.display` in the form "Things I’ve
 Fixed, 64px tall, transparent at the top. After 40px of scroll it becomes a translucent blurred paper (`backdrop-filter`). It has three zones: logo (`pg` italic + mono name), centred location and live clock, and right-aligned links. Links use **link-roll**: on hover the mono label slides up and an italic serif copy rolls in. A 1px ink progress bar runs along the bottom edge. On mobile, a "Menu" button opens a sheet of large numbered links.
 
 ### Hero
-A mono meta bar with a hairline, then a four-line headline. Each line is masked and rises in with a stagger. Lines alternate grotesk and italic serif with offset indents. The final line is right-aligned and set in the accent. The foot holds a lede with a ghost **Download CV ↓** pill beneath it on the left (ghost, so the accent stays used once per screen), and a circular ↓ scroll cue on the right. The same ghost pill sits in the footer next to the email actions; on phones both stack and fill the width.
+A mono meta bar with a hairline, then a four-line headline. Each line is masked and rises in with a stagger. Lines alternate grotesk and italic serif with offset indents. The final line is right-aligned and set in the accent. The foot holds a ghost **Download CV ↓** pill on the left (ghost, so the accent stays used once per screen), and a circular ↓ scroll cue on the right. The same ghost pill sits in the footer next to the email actions; on phones both stack and fill the width.
 
 ### Stat
 Mono label on top, huge display figure at the bottom, vertical hairline dividers.
@@ -215,7 +215,7 @@ Pill, 1px `--tag-default-border` border, 11px mono.
 Primary: accent background, white text, lifts 2px on hover. Ghost: hairline border, fills with paper on hover.
 
 ### Prototype lab (inline)
-The prototype sits inline on the case-study page, under a mono "Prototype · try it" label, inside `.lab case__lab`. Inside, groups are `LabSection`s: a hairline top rule, a mono uppercase label, then content. Panels are hairline-bordered rectangles — no cards or shadows. Status is a dot + text (`Status`), never coloured text. Every prototype shows a `SampleNotice` stating the data is illustrative.
+The prototype sits inline on the case-study page, under a mono "Prototype · try it" label, inside `.lab case__lab`. Inside, groups are `LabSection`s: a hairline top rule, a mono uppercase label, then content. Panels are hairline-bordered rectangles - no cards or shadows. Status is a dot + text (`Status`), never coloured text. Every prototype shows a `SampleNotice` stating the data is illustrative.
 
 ### Case study page
 `.case` page at `#/work/<slug>`: mono back link, mono meta line, `h1.display` title, lede and tags, then a hairline-bordered facts strip (role, team, duration, stack; `dl`). Order reads like a short PRD: problem statement, my role, the prototype, how I solved it, trade-offs, outcome. Narrative blocks use the 12-col grid: a mono label (cols 1-3) and body (cols 4-10), separated by hairlines; approach steps are numbered with an accent mono counter. The prototype sits under a mono "Try it" label inside `.lab`. Optional `links` render as ghost pills under the tags. Ends with a "Next project" link. Colours reuse `--work-row-*` tokens; no new tokens. On ≤1024px label and body stack.
@@ -246,9 +246,11 @@ The full name at viewport width, set at `-0.06em` tracking, with the surname in 
 
 ## Voice & content
 
+**Dates.** Always months: `Mon YYYY - Mon YYYY` (for example `Nov 2023 - Jan 2024`), and `Mon YYYY - Present` for current work. Never a bare year or `Now`. Use a hyphen, not a dash.
+
 - Concise, first-person and confident without hype. Lead with what was built and why it mattered.
 - Mono labels are nouns in uppercase ("CURRENTLY", "LOCAL TIME").
-- Dates use an em dash with spaces: `Oct 2025 — Present`.
+- Dates use an em dash with spaces: `Oct 2025 - Present`.
 - Facts come only from the CV. Don't invent metrics.
 
 ## Do / Don't

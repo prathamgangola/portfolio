@@ -33,7 +33,8 @@ test('RBAC improvements page opens the access-control tab', async ({ page }) => 
   await expect(page.getByTestId('dashboards')).toBeVisible()
 })
 
-test('licensing service has a page with no prototype section', async ({ page }) => {
+// Archived (not on the site): re-enable if it returns to `projects`.
+test.skip('licensing service has a page with no prototype section', async ({ page }) => {
   await page.goto('/#/work/licensing-service')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Licensing Service')
   await expect(page.getByText('Prototype · try it')).toHaveCount(0)
@@ -45,4 +46,11 @@ test('COE 2.0 & Credit Scoring page shows both demos as tabs', async ({ page }) 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('COE 2.0 & Credit Scoring')
   await expect(page.getByRole('tab', { name: 'Credit scoring' })).toBeVisible()
   await expect(page.getByRole('tab', { name: /COE 2.0/ })).toBeVisible()
+})
+
+test('Copy Data has its own page', async ({ page }) => {
+  await page.goto('/#/work/copy-data')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Copy Data')
+  await expect(page.getByText('Problem statement')).toBeVisible()
+  await expect(page.getByText('Prototype · try it')).toBeVisible()
 })

@@ -155,7 +155,7 @@ export default function OnboardingPortal() {
         <TabsContent value="office">
           <LabSection title="Onboarding queue" hint="What staff receive after the portal hands off. Approve or return a request.">
             {queue.length === 0 ? (
-              <p className="border border-dashed p-8 text-center text-sm text-muted-foreground">Nothing here yet — submit a request from the portal.</p>
+              <p className="border border-dashed p-8 text-center text-sm text-muted-foreground">Nothing here yet - submit a request from the portal.</p>
             ) : (
               <Table>
                 <TableHeader><TableRow><TableHead>#</TableHead><TableHead>Customer</TableHead><TableHead>Document</TableHead><TableHead>Status</TableHead><TableHead /></TableRow></TableHeader>
@@ -183,7 +183,7 @@ export default function OnboardingPortal() {
         </TabsContent>
 
         <TabsContent value="pipeline">
-          <LabSection title="Generated statements" hint="Portal input is normalised, then written with a parameterised statement — values are bound separately, never concatenated into the SQL.">
+          <LabSection title="Generated statements" hint="Portal input is normalised, then written with a parameterised statement - values are bound separately, never concatenated into the SQL.">
             {log.length === 0 ? (
               <p className="border border-dashed p-8 text-center text-sm text-muted-foreground">No statements yet.</p>
             ) : (

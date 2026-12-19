@@ -1,4 +1,4 @@
-# Pratham Singh Gangola — Portfolio
+# Pratham Singh Gangola - Portfolio
 
 React + Vite single-page portfolio built from the 2026 CV.
 

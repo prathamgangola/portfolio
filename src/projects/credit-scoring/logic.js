@@ -1,6 +1,6 @@
 // Pure logic for the Credit Scoring Module prototype: creditworthiness factors
 // (age, education, income) weighted by loan type, then a risk grade.
-// Weights and bands are adjustable samples — illustrative, not a lender's policy.
+// Weights and bands are adjustable samples - illustrative, not a lender's policy.
 
 export const LOAN_TYPES = {
   personal: { label: 'Personal loan', weights: { age: 20, education: 25, income: 55 } },

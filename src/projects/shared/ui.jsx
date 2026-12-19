@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-/** Hairline-topped block with a mono uppercase label — the lab's basic grouping. */
+/** Hairline-topped block with a mono uppercase label - the lab's basic grouping. */
 export function LabSection({ title, hint, aside, className, children }) {
   return (
     <section className={cn('border-t pt-4', className)}>

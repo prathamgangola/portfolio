@@ -78,7 +78,7 @@ export default function CreditScoring() {
             </div>
           </LabSection>
 
-          <LabSection title={`Weights — ${LOAN_TYPES[loanType].label}`} hint="Each loan type weighs the same factors differently. Edit them and every graded row below updates.">
+          <LabSection title={`Weights - ${LOAN_TYPES[loanType].label}`} hint="Each loan type weighs the same factors differently. Edit them and every graded row below updates.">
             <div className="grid gap-4">
               {FACTORS.map(([k, label]) => (
                 <Field key={k} label={label} value={weights[k]}>
@@ -117,7 +117,7 @@ export default function CreditScoring() {
         </div>
       </div>
 
-      <LabSection title="Batch grading" hint="The same engine grading a queue of applications — sort, then click a row to load it into the form." aside={<span className="mono text-muted-foreground">{batch.length} applicants</span>}>
+      <LabSection title="Batch grading" hint="The same engine grading a queue of applications - sort, then click a row to load it into the form." aside={<span className="mono text-muted-foreground">{batch.length} applicants</span>}>
         <Table>
           <TableHeader>
             <TableRow>

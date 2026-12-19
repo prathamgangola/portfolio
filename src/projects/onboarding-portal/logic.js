@@ -24,7 +24,7 @@ export const SAMPLE_FORM = {
 
 const normaliseDoc = (s) => s.replace(/\s+/g, '').toUpperCase()
 
-/** Step 1 fields — customer details. Returns `{ field: message }`. */
+/** Step 1 fields - customer details. Returns `{ field: message }`. */
 export function validateDetails(f) {
   const e = {}
   if (f.fullName.trim().length < 2) e.fullName = 'Enter the customer’s full name.'
@@ -35,7 +35,7 @@ export function validateDetails(f) {
   return e
 }
 
-/** Step 2 fields — identity document and consent. */
+/** Step 2 fields - identity document and consent. */
 export function validateIdentity(f) {
   const e = {}
   const type = DOC_TYPES[f.docType]
@@ -54,7 +54,7 @@ export function validateBackOffice(f, queue) {
   return e
 }
 
-/** Normalise, then build a parameterised INSERT — values are bound, never concatenated. */
+/** Normalise, then build a parameterised INSERT - values are bound, never concatenated. */
 export function buildInsert(f, now = new Date()) {
   const record = {
     fullName: f.fullName.trim().replace(/\s+/g, ' '),

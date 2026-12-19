@@ -1,5 +1,5 @@
 // Single source of truth for every word on the site.
-// Content is taken from Pratham_Gangola_CV_2026.pdf — edit here, not in components.
+// Content is taken from Pratham_Gangola_CV_2026.pdf - edit here, not in components.
 
 export const YEAR = new Date().getFullYear()
 
@@ -15,11 +15,9 @@ export const profile = {
   available: true,
   resume: { file: 'Pratham_Gangola_Resume.pdf', label: 'Download CV' }, // lives in public/
   headline: ['Engineering', 'enterprise systems', 'that quietly', 'just work.'],
-  intro:
-    'Specialist at HCLTech, building a license system, an AI agent that builds dashboards from plain-language requests, and client-aware access control for an enterprise cybersecurity platform. Before that, three years at Newgen shipping credit-scoring and onboarding systems for banks.',
   about: [
-    'I work where business rules meet code — the scoring logic that decides a loan, the license check that decides who gets in, the dashboard permission that decides what someone sees.',
-    'My comfort zone is full-stack delivery: Java, JavaScript and SQL on the ground, Python, MongoDB and Google ADK on the current platform. I own features end-to-end, from requirement analysis through UAT, SIT and production — and I write the documentation so the next person doesn’t have to guess.',
+    'I work where business rules meet code - the scoring logic that decides a loan, the license check that decides who gets in, the dashboard permission that decides what someone sees.',
+    'My comfort zone is full-stack delivery: Java, JavaScript and SQL on the ground, Python, MongoDB and Google ADK on the current platform. I own features end-to-end, from requirement analysis through UAT, SIT and production - and I write the documentation so the next person doesn’t have to guess.',
   ],
 }
 
@@ -29,7 +27,7 @@ export const experience = [
   {
     company: 'HCLTech',
     role: 'Specialist',
-    period: 'Oct 2025 — Present',
+    period: 'Oct 2025 - Present',
     location: 'Noida, Uttar Pradesh',
     summary:
       'Building core platform capabilities for an enterprise cybersecurity management product.',
@@ -37,11 +35,11 @@ export const experience = [
   {
     company: 'Newgen Software',
     role: 'Application Engineer',
-    period: 'Jan 2023 — Sep 2025',
+    period: 'Jan 2023 - Sep 2025',
     location: 'Noida, Uttar Pradesh',
     summary:
       'Full-stack delivery on Newgen’s low-code platform for banking and lending clients.',
-    note: 'Pinnacle Performance Award — for dedication and effective issue management.',
+    note: 'Pinnacle Performance Award - for dedication and effective issue management.',
   },
 ]
 
@@ -52,7 +50,7 @@ export const projects = [
     tab: 'licenses', // which tab the shared prototype opens on
     title: 'Enterprise License Management',
     org: 'HCLTech',
-    period: '2025 — Now',
+    period: 'Oct 2025 - Present',
     tags: ['Licensing', 'Python', 'MongoDB', 'On-prem'],
     lede: 'A contract-based license system that controls who can run an on-premise cybersecurity platform.',
     points: [
@@ -115,7 +113,7 @@ export const projects = [
     tab: 'builder',
     title: 'Dashboard Builder Agent',
     org: 'HCLTech',
-    period: '2025 — Now',
+    period: 'Oct 2025 - Present',
     tags: ['Google ADK', 'LLM Agent', 'Dashboards', 'RBAC'],
     lede: 'An agent that turns a plain-language request into a dashboard, built from the platform’s existing widgets.',
     points: [
@@ -165,7 +163,7 @@ export const projects = [
     tab: 'access',
     title: 'Dashboard Access & RBAC Improvements',
     org: 'HCLTech',
-    period: '2025 — Now',
+    period: 'Oct 2025 - Present',
     tags: ['RBAC', 'MongoDB', 'Indexing', 'Dashboards'],
     lede: 'Client-aware filtering, safer dashboard visibility rules and faster loading on the platform’s access-control screens.',
     points: [
@@ -204,10 +202,103 @@ export const projects = [
   },
   {
     id: '04',
+    slug: 'coe-credit-scoring',
+    prototype: 'lending', // credit scoring + COE 2.0 tabs
+    title: 'COE 2.0 & Credit Scoring',
+    org: 'Newgen Software',
+    period: 'Jul 2023 - Sep 2025',
+    tags: ['Lending', 'Scoring', 'Java', 'JavaScript', 'SQL'],
+    lede: 'Replacing a paper-based credit assessment with an automated scoring engine and straight-through loan processing for a bank.',
+    points: [
+      'Credit scoring from the bank’s own metrics: age, education and income, weighted by loan type, with salary a key factor.',
+      'Risk prediction from past data and an existing customer’s banking history, plus the bureau score for an accurate, current result.',
+      'COE 2.0: dynamic scoring that re-weights on the bureau score and reallocates when it is zero; new banking-history fields feed the enhanced model.',
+      'STLA (Straight Through Loan Application): classification on credit score, loan amount, adverse checks and deviations. A qualifying score skips the next steps.',
+      'Templates are auto-dispatched at initiation, submission and other key stages.',
+      'Replaced a manual, in-branch calculation, speeding up a bank’s high-volume day-to-day work.',
+    ],
+    caseStudy: {
+      role: 'Developer on the credit scoring module and its COE 2.0 enhancements.',
+      team: 'Credit Scoring: part of a team of 5-6 developers, each owning their own functionality. COE 2.0: two of us working together.',
+      duration: 'Jul 2023 - Sep 2025',
+      stack: ['JavaScript', 'Java', 'SQL'],
+      problem:
+        'The bank had no system for this at all: credit assessment was entirely on paper and manual. A customer visited the branch and a member of staff worked out the score by hand from the bank’s metrics, which was slow in a domain with very high application volumes.',
+      ownership: [
+        'Built the scoring around the bank’s own metrics: age, education and income weighted by loan type, with salary a key deciding factor.',
+        'Implemented the risk algorithms that analyse past data, including an existing customer’s banking history, and fetched the bureau score so results are accurate and current.',
+        'Delivered COE 2.0: dynamic scoring that re-weights on the bureau score and reallocates the weight when it is zero, with new banking-history fields feeding the enhanced model.',
+        'Delivered STLA: applications are classified on credit score, loan amount, adverse checks and deviations, and a qualifying score skips the next steps.',
+        'Optimised templates that are auto-dispatched at initiation, submission and other key stages.',
+        'Wrote the front end in JavaScript, and the back-end services in Java and SQL that read and process the data.',
+      ],
+      approach: [
+        { title: 'Treat the bank’s rules as the spec', text: 'The scoring factors, weights and thresholds came from the bank. We were the layer that turned the requirements they shared into a working solution, so we built to their metrics instead of inventing our own.' },
+        { title: 'Score from the factors and history', text: 'Factors such as age, education and income are weighted by loan type, and an existing customer’s banking history and the bureau score are brought in to predict risk.' },
+        { title: 'Keep the score meaningful when data is missing', text: 'With COE 2.0, the weights re-balance on the bureau score, and when it is zero its weight is reallocated instead of dragging the result down.' },
+        { title: 'Let good applications go straight through', text: 'STLA classifies on score, amount, adverse checks and deviations, so applications that meet the bank’s criteria skip the following steps.' },
+        { title: 'Automate the paperwork', text: 'Templates are dispatched automatically at the key stages of an application.' },
+      ],
+      outcome:
+        'Shipped to the bank. The paper-based, manual process was replaced, making scoring much faster and easing the day-to-day work of banking staff.',
+    },
+  },
+  {
+    id: '05',
+    slug: 'copy-data',
+    prototype: 'copy-data', // folder under src/projects/
+    title: 'Copy Data',
+    org: 'Newgen Software',
+    period: 'Nov 2023 - Jan 2024',
+    tags: ['Banking', 'JavaScript', 'SQL', 'Stored procedures'],
+    lede: 'One click to bring a customer\u2019s earlier application into a new one, across bank units.',
+    points: [
+      'Copy button that auto-populates a new application from an earlier one, so staff no longer re-enter data or request it from another unit.',
+      'Finds the right record from a combination of identifiers: loan number, name, age, unique ID and the earlier application number.',
+      'A SQL stored procedure fetches the matching data from the source tables when the button is pressed.',
+      'Documents attached to the earlier application are carried over too.',
+      'Shipped and in use in the banking sector.',
+    ],
+    caseStudy: {
+      role: 'Sole developer of the Copy Data feature.',
+      team: 'Solo: I built it on my own.',
+      duration: 'Nov 2023 - Jan 2024',
+      stack: ['JavaScript', 'SQL'],
+      problem:
+        'A bank\u2019s units each hold their own application for the same customer. When the collection branch needed an application for someone who already had a retail loan, it had to request the details from the other unit or type them in again, and then re-check that they were correct.',
+      ownership: [
+        'Built the Copy button: staff enter the identifying details and the new application fills itself from the earlier one.',
+        'Wrote the front-end validation in JavaScript, so the identifying details are checked in the UI before anything is fetched.',
+        'Triggered a SQL stored procedure on the button press, which reads the matching columns from the source tables.',
+        'Carried over the documents attached to the earlier application, so they do not have to be collected again.',
+      ],
+      approach: [
+        { title: 'Start from the manual step', text: 'Staff were asking another unit for a customer\u2019s details, or entering them by hand and double-checking them. The feature replaces that with one action.' },
+        { title: 'Identify the right record', text: 'The earlier loan number, first and last name, age, unique ID and earlier application number are used together to find the matching application.' },
+        { title: 'Validate before fetching', text: 'JavaScript checks the identifying details in the UI, so a malformed request never reaches the database.' },
+        { title: 'Fetch in the database', text: 'Pressing Copy runs a stored procedure that reads the relevant columns from the respective tables and returns them to populate the form, along with the earlier application\u2019s documents.' },
+      ],
+      decisions: [
+        'Use a combination of identifiers rather than a single key, so that the record being copied is the right customer\u2019s.',
+        'Do the fetch in a stored procedure, so the data access stays in the database and the UI only receives what it needs to fill the form.',
+      ],
+      outcome:
+        'Shipped and in use in the banking sector. Staff no longer re-enter the data, wait on another unit for it, or re-check it by hand.',
+    },
+  },
+]
+
+/**
+ * Not rendered. Projects taken off the site (Licensing Service, Onboarding Portal), kept with
+ * their case-study drafts so they can be re-added by moving an entry back into `projects`.
+ */
+export const archivedProjects = [
+  {
+    id: '04',
     slug: 'licensing-service', // no `prototype`: this one is a real service, linked via `links`
     title: 'Licensing Service',
     org: 'Personal project',
-    period: '2026',
+    period: 'Dec 2026',
     tags: ['Python', 'FastAPI', 'React', 'Ed25519'],
     lede: 'An open, generic take on contract-based licensing for on-premise software, with an admin dashboard.',
     points: [
@@ -249,60 +340,10 @@ export const projects = [
   },
   {
     id: '05',
-    slug: 'coe-credit-scoring',
-    prototype: 'lending', // credit scoring + COE 2.0 tabs
-    title: 'COE 2.0 & Credit Scoring',
-    org: 'Newgen Software',
-    period: '2023 — 2025',
-    tags: ['Lending', 'Scoring', 'Java', 'JavaScript', 'SQL'],
-    lede: 'Replacing a paper-based credit assessment with an automated scoring engine and straight-through loan processing for a bank.',
-    points: [
-      'Credit scoring from the bank’s own metrics: age, education and income, weighted by loan type, with salary a key factor.',
-      'Risk prediction from past data and an existing customer’s banking history, plus the bureau score for an accurate, current result.',
-      'COE 2.0: dynamic scoring that re-weights on the bureau score and reallocates when it is zero; new banking-history fields feed the enhanced model.',
-      'STLA (Straight Through Loan Application): classification on credit score, loan amount, adverse checks and deviations. A qualifying score skips the next steps.',
-      'Templates are auto-dispatched at initiation, submission and other key stages.',
-      'Replaced a manual, in-branch calculation, speeding up a bank’s high-volume day-to-day work.',
-    ],
-    caseStudy: {
-      role: 'Developer on the credit scoring module and its COE 2.0 enhancements.',
-      team: 'A small team: two of us worked on it together.',
-      duration: '2023 — 2025',
-      stack: ['JavaScript', 'Java', 'SQL'],
-      problem:
-        'The bank had no system for this at all: credit assessment was entirely on paper and manual. A customer visited the branch and a member of staff worked out the score by hand from the bank’s metrics, which was slow in a domain with very high application volumes.',
-      ownership: [
-        'Built the scoring around the bank’s own metrics: age, education and income weighted by loan type, with salary a key deciding factor.',
-        'Implemented the risk algorithms that analyse past data, including an existing customer’s banking history, and fetched the bureau score so results are accurate and current.',
-        'Delivered COE 2.0: dynamic scoring that re-weights on the bureau score and reallocates the weight when it is zero, with new banking-history fields feeding the enhanced model.',
-        'Delivered STLA: applications are classified on credit score, loan amount, adverse checks and deviations, and a qualifying score skips the next steps.',
-        'Optimised templates that are auto-dispatched at initiation, submission and other key stages.',
-        'Wrote the front end in JavaScript, and the back-end services in Java and SQL that read and process the data.',
-      ],
-      approach: [
-        { title: 'Treat the bank’s rules as the spec', text: 'The scoring factors, weights and thresholds came from the bank. We were the layer that turned the requirements they shared into a working solution, so we built to their metrics instead of inventing our own.' },
-        { title: 'Score from the factors and history', text: 'Factors such as age, education and income are weighted by loan type, and an existing customer’s banking history and the bureau score are brought in to predict risk.' },
-        { title: 'Keep the score meaningful when data is missing', text: 'With COE 2.0, the weights re-balance on the bureau score, and when it is zero its weight is reallocated instead of dragging the result down.' },
-        { title: 'Let good applications go straight through', text: 'STLA classifies on score, amount, adverse checks and deviations, so applications that meet the bank’s criteria skip the following steps.' },
-        { title: 'Automate the paperwork', text: 'Templates are dispatched automatically at the key stages of an application.' },
-      ],
-      outcome:
-        'Shipped to the bank. The paper-based, manual process was replaced, making scoring much faster and easing the day-to-day work of banking staff.',
-    },
-  },
-]
-
-/**
- * Not rendered. Earlier Newgen work with its (partly written) case studies and
- * prototypes, kept so it can be re-added by moving an entry back into `projects`.
- */
-export const archivedProjects = [
-  {
-    id: '05',
     prototype: 'onboarding-portal', // folder under src/projects/
     title: 'Global Customer Onboarding Portal',
     org: 'Newgen Software',
-    period: '2024',
+    period: 'Feb 2024 - Sep 2024',
     tags: ['Portal', 'Java', 'JavaScript', 'SQL'],
     lede: 'A custom portal widget with a secure pipeline into the bank’s back office.',
     points: [

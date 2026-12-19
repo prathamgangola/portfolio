@@ -48,13 +48,14 @@ portfolio/
 │   │   ├── coe-loan-scoring/        # Dynamic scoring, bureau reallocation, STLA, stage templates
 │   │   ├── onboarding-portal/       # Stepper widget, 2-layer validation, SQL pipeline, queue
 │   │   ├── credit-scoring/          # Loan-type weights, risk grade, batch grading
+│   │   ├── copy-data/               # Copy Data: lookup by a full identifier combination, copied fields + documents (explicit reducer)
 │   │   └── lending/                 # Tabs wrapper: credit scoring + COE 2.0 in one lab
 │   └── components/
 │       ├── ui/               # shadcn components (button, dialog, tabs, select…), tuned to the design system
 │       ├── CaseStudy.jsx     # One page per project: role, team, approach, outcome + inline prototype
 │       ├── Nav.jsx           # Fixed header, live clock, roll-links, mobile sheet, progress bar
 │       ├── ThemeToggle.jsx   # Light/dark switch; circle-mask reveal via View Transitions (instant fallback)
-│       ├── Hero.jsx          # Masked line-by-line headline, intro, Download CV button, scroll cue
+│       ├── Hero.jsx          # Masked line-by-line headline, Download CV button, scroll cue
 │       ├── About.jsx         # Statement copy + label column (role, education, stack, certifications)
 │       ├── Experience.jsx    # Role list (HCLTech, Newgen)
 │       ├── Work.jsx          # Indexed project accordion (5 projects)
@@ -160,7 +161,7 @@ Folder convention:
 ```
 src/projects/<slug>/
 ├── index.jsx     # default export: the prototype UI
-├── logic.js      # pure functions (scoring, validation, access rules) — no React
+├── logic.js      # pure functions (scoring, validation, access rules) - no React
 └── data.js       # sample data (only when needed)
 ```
 
@@ -174,11 +175,11 @@ Each project has a page at `#/work/<prototype-slug>` (hash routing via `hooks/us
 slug?, tab?, caseStudy: { role, team, duration?, stack[], problem, ownership[], approach: [{ title, text }], decisions[], outcome }
 ```
 
-`slug` (optional) is the URL slug and defaults to `prototype`; `prototype` itself is optional (a project with no demo, like the Licensing Service, simply has no prototype section); `links` (optional, `[{ label, href }]`) renders ghost pills for a repo or live URL on the card and the case-study page; `tab` (optional) is passed to the prototype as a prop, so two projects can share one prototype (HCLTech: the licensing page shows only *Licenses*, the Dashboard Builder Agent only *Dashboard builder*, RBAC only *Access control*; with no `tab` the prototype shows all of them). Every case-study field is optional and a section with no content is not rendered, so nothing is shown until it is written. The page reads like a short PRD: problem statement, my role, the prototype, how I solved it, trade-offs, outcome. Plain `#about`-style anchors still work: `useRoute` scrolls to them after returning home.
+`slug` (optional) is the URL slug and defaults to `prototype`; `prototype` itself is optional (a project with no demo simply has no prototype section); `links` (optional, `[{ label, href }]`) renders ghost pills for a repo or live URL on the card and the case-study page; `tab` (optional) is passed to the prototype as a prop, so two projects can share one prototype (HCLTech: the licensing page shows only *Licenses*, the Dashboard Builder Agent only *Dashboard builder*, RBAC only *Access control*; with no `tab` the prototype shows all of them). Every case-study field is optional and a section with no content is not rendered, so nothing is shown until it is written. The page reads like a short PRD: problem statement, my role, the prototype, how I solved it, trade-offs, outcome. Plain `#about`-style anchors still work: `useRoute` scrolls to them after returning home.
 
 ## Archived projects
 
-`archivedProjects` in `profile.js` holds Newgen's Onboarding Portal. It is not rendered. Its prototype folder stays in `src/projects/` and in the registry, and its e2e tests are `test.skip`. To bring it back, move its entry into `projects` and un-skip its tests. COE 2.0 and Credit Scoring were merged into one project (`lending` prototype, two tabs).
+`archivedProjects` in `profile.js` holds the Licensing Service (a personal project with no prototype) and Newgen's Onboarding Portal. They are not rendered. The Onboarding Portal's prototype folder stays in `src/projects/` and in the registry, and the e2e tests for both are `test.skip`. To bring one back, move its entry into `projects` and un-skip its tests. COE 2.0 and Credit Scoring were merged into one project (`lending` prototype, two tabs).
 
 ## State modelling
 
