@@ -16,7 +16,7 @@ async function openPrototype(page, title) {
 }
 
 test('cybersecurity platform: license validation reacts to user limit and expiry', async ({ page }) => {
-  const d = await openPrototype(page, 'Enterprise Cybersecurity')
+  const d = await openPrototype(page, 'Enterprise License')
   const rows = d.getByTestId('license-row')
   await expect(rows).toHaveCount(2)
   await expect(rows.nth(1).getByTestId('license-verdict')).toHaveText('Valid')
@@ -28,22 +28,23 @@ test('cybersecurity platform: license validation reacts to user limit and expiry
 })
 
 test('cybersecurity platform: generates a unique key', async ({ page }) => {
-  const d = await openPrototype(page, 'Enterprise Cybersecurity')
+  const d = await openPrototype(page, 'Enterprise License')
   await d.getByRole('button', { name: 'Generate key' }).click()
   const rows = d.getByTestId('license-row')
   await expect(rows).toHaveCount(3)
   await expect(rows.nth(2)).toContainText(/[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}/)
 })
 
-test('cybersecurity platform: assistant edits canvas; access view follows identity', async ({ page }) => {
-  const d = await openPrototype(page, 'Enterprise Cybersecurity')
-  await d.getByRole('tab', { name: 'Dashboard builder' }).click()
+test('dashboard builder agent: assistant edits the canvas', async ({ page }) => {
+  const d = await openPrototype(page, 'Dashboard Builder Agent')
   await expect(d.getByTestId('widget')).toHaveCount(3)
   await d.getByPlaceholder('Ask the assistant…').fill('add compliance posture')
   await d.getByRole('button', { name: 'Send' }).click()
   await expect(d.getByTestId('widget')).toHaveCount(4)
+})
 
-  await d.getByRole('tab', { name: 'Access control' }).click()
+test('rbac improvements: access view follows identity', async ({ page }) => {
+  const d = await openPrototype(page, 'Dashboard Access')
   const items = d.getByTestId('dashboards').locator('li')
   // Default identity is the viewer: assigned to d1, role-permitted on d3, locked out of d2.
   await expect(items.nth(0)).toHaveAttribute('data-allowed', 'true')
@@ -51,7 +52,8 @@ test('cybersecurity platform: assistant edits canvas; access view follows identi
   await expect(items.nth(2)).toHaveAttribute('data-allowed', 'true')
 })
 
-test('COE 2.0: zero bureau score reallocates its weight', async ({ page }) => {
+// Archived project (not on the site): re-enable if it returns to `projects`.
+test.skip('COE 2.0: zero bureau score reallocates its weight', async ({ page }) => {
   const d = await openPrototype(page, 'COE 2.0')
   await expect(d.getByTestId('weight-bureau')).toContainText('weight 50%')
   await d.getByRole('slider', { name: 'Bureau score' }).focus()
@@ -60,7 +62,8 @@ test('COE 2.0: zero bureau score reallocates its weight', async ({ page }) => {
   await expect(d.getByTestId('weight-banking')).toContainText('weight 60%')
 })
 
-test('COE 2.0: STLA flips to manual review on adverse checks; templates dispatch', async ({ page }) => {
+// Archived project (not on the site): re-enable if it returns to `projects`.
+test.skip('COE 2.0: STLA flips to manual review on adverse checks; templates dispatch', async ({ page }) => {
   const d = await openPrototype(page, 'COE 2.0')
   await expect(d.getByTestId('stla-verdict')).toHaveText('Straight through')
   await d.getByRole('switch', { name: 'Adverse checks found' }).click()
@@ -72,7 +75,8 @@ test('COE 2.0: STLA flips to manual review on adverse checks; templates dispatch
   await expect(d.getByTestId('dispatch-log')).toContainText('Referred')
 })
 
-test('onboarding portal: validates, submits, and generates a parameterised insert', async ({ page }) => {
+// Archived project (not on the site): re-enable if it returns to `projects`.
+test.skip('onboarding portal: validates, submits, and generates a parameterised insert', async ({ page }) => {
   const d = await openPrototype(page, 'Global Customer Onboarding')
   await d.getByRole('button', { name: 'Continue' }).click()
   await expect(d.getByText('Enter the customer’s full name.')).toBeVisible()
@@ -86,7 +90,8 @@ test('onboarding portal: validates, submits, and generates a parameterised inser
   await expect(d.getByTestId('sql-entry')).toContainText('VALUES (?, ?, ?, ?, ?, ?, ?')
 })
 
-test('onboarding portal: back office rejects a duplicate document', async ({ page }) => {
+// Archived project (not on the site): re-enable if it returns to `projects`.
+test.skip('onboarding portal: back office rejects a duplicate document', async ({ page }) => {
   const d = await openPrototype(page, 'Global Customer Onboarding')
   for (let pass = 0; pass < 2; pass++) {
     await d.getByRole('tab', { name: 'Portal widget' }).click()
@@ -98,7 +103,8 @@ test('onboarding portal: back office rejects a duplicate document', async ({ pag
   await expect(d.getByTestId('rejection')).toContainText('already in the queue')
 })
 
-test('credit scoring: grade responds to income and loan-type weights', async ({ page }) => {
+// Archived project (not on the site): re-enable if it returns to `projects`.
+test.skip('credit scoring: grade responds to income and loan-type weights', async ({ page }) => {
   const d = await openPrototype(page, 'Credit Scoring Module')
   const before = await d.getByTestId('risk-score').innerText()
   await d.getByRole('slider', { name: 'Annual income in lakh' }).focus()
@@ -110,7 +116,7 @@ test('credit scoring: grade responds to income and loan-type weights', async ({ 
 
 test('prototype dialog follows the dark theme through tokens', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
-  const d = await openPrototype(page, 'Enterprise Cybersecurity')
+  const d = await openPrototype(page, 'Enterprise License')
   await expect(d).toHaveCSS('background-color', 'rgb(18, 18, 17)')
 })
 

@@ -35,6 +35,7 @@ portfolio/
 │   ├── data/
 │   │   └── profile.js        # ⭐ Content source of truth (from the CV)
 │   ├── hooks/
+│   │   ├── useRoute.js           # Dependency-free hash router: #/work/<slug> → case study, else home
 │   │   ├── useReveal.js          # Reveals content once on scroll (IntersectionObserver)
 │   │   ├── useLocalTime.js       # Live IST clock (Intl.DateTimeFormat)
 │   │   └── useScrollProgress.js  # rAF-throttled scroll progress + "scrolled" flag
@@ -48,11 +49,12 @@ portfolio/
 │   │   └── credit-scoring/          # Loan-type weights, risk grade, batch grading
 │   └── components/
 │       ├── ui/               # shadcn components (button, dialog, tabs, select…), tuned to the design system
+│       ├── CaseStudy.jsx     # One page per project: role, team, approach, outcome + inline prototype
 │       ├── PrototypeDialog.jsx  # "Try the prototype" pill + Dialog hosting a lazy prototype
 │       ├── Nav.jsx           # Fixed header, live clock, roll-links, mobile sheet, progress bar
 │       ├── ThemeToggle.jsx   # Light/dark switch; circle-mask reveal via View Transitions (instant fallback)
 │       ├── Hero.jsx          # Masked line-by-line headline, intro, scroll cue
-│       ├── About.jsx         # Statement copy + stat row
+│       ├── About.jsx         # Statement copy + label column (role, education, stack, certifications)
 │       ├── Experience.jsx    # Role list (HCLTech, Newgen)
 │       ├── Work.jsx          # Indexed project accordion (4 projects)
 │       ├── Contact.jsx       # CTA, copy-email, meta grid, giant wordmark, legal
@@ -85,7 +87,7 @@ data/profile.js  ──import──▶  components  ──render──▶  DOM
      (static)                (no props drilling beyond 1 level)
 ```
 
-- `profile.js` exports `YEAR`, `profile`, `stack`, `experience`, `projects`, `education`.
+- `profile.js` exports `YEAR`, `profile`, `stack`, `experience`, `projects`, `education`, `certifications`.
 - Components import exactly the slice they render. To change any copy, edit only this file.
 - No global state. Local UI state:
   - `Nav`: `open` (mobile menu)
@@ -162,3 +164,17 @@ src/projects/<slug>/
 ```
 
 Rules: logic stays pure and separate from UI; all data is clearly sample/illustrative (no invented client names, metrics or policy); the UI is built from `src/components/ui/*` and `projects/shared/ui.jsx`; colours go through the token layers (see `DesignSystem.md`). To add a prototype: create the folder, register it in `projects/index.js`, and set `prototype` on the project in `profile.js`.
+
+## Case-study pages
+
+Each project has a page at `#/work/<prototype-slug>` (hash routing via `hooks/useRoute.js`, so it works on any static host). `App.jsx` swaps the home sections for `CaseStudy` when the route matches; Nav and Contact stay. The page reads the optional `caseStudy` object on the project in `profile.js`:
+
+```
+slug?, tab?, caseStudy: { role, team, duration?, stack[], problem, ownership[], approach: [{ title, text }], decisions[], outcome }
+```
+
+`slug` (optional) is the URL slug and defaults to `prototype`; `prototype` itself is optional (a project with no demo, like the Licensing Service, simply has no prototype section or dialog); `links` (optional, `[{ label, href }]`) renders ghost pills for a repo or live URL on the card and the case-study page; `tab` (optional) is passed to the prototype as a prop, so two projects can share one prototype (HCLTech: the licensing page shows only *Licenses*, the Dashboard Builder Agent only *Dashboard builder*, RBAC only *Access control*; with no `tab` the prototype shows all of them). Every case-study field is optional and a section with no content is not rendered, so nothing is shown until it is written. The prototype renders inline (lazy) under the narrative; the dialog on the Work list remains as a quick preview. Plain `#about`-style anchors still work: `useRoute` scrolls to them after returning home.
+
+## Archived projects
+
+`archivedProjects` in `profile.js` holds the Newgen projects (COE 2.0, Onboarding Portal, Credit Scoring) with their case-study drafts. It is not rendered. Their prototype folders stay in `src/projects/` and in the registry, and their e2e tests are `test.skip`. To bring one back, move its entry into `projects` and un-skip its tests.

@@ -10,14 +10,14 @@ const links = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export default function Nav() {
+export default function Nav({ caseStudy = false }) {
   const { progress, scrolled } = useScrollProgress()
   const [open, setOpen] = useState(false)
 
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${open ? 'nav--open' : ''}`}>
       <div className="nav__bar container">
-        <a href="#top" className="nav__logo" onClick={() => setOpen(false)} aria-label="Back to top">
+        <a href={caseStudy ? '#work' : '#top'} className="nav__logo" onClick={() => setOpen(false)} aria-label="Back to top">
           <span className="serif-italic">{profile.initials.toLowerCase()}</span>
           <span className="mono nav__logo-name">{profile.shortName}</span>
         </a>

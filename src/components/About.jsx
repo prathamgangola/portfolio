@@ -1,4 +1,4 @@
-import { profile, education, stack } from '../data/profile'
+import { profile, education, stack, certifications } from '../data/profile'
 import Reveal from './Reveal'
 
 export default function About() {
@@ -17,6 +17,13 @@ export default function About() {
           <p className="muted">{education.school}</p>
           <p className="mono muted mt-s">Stack</p>
           <p>{stack.join(' · ')}</p>
+          <p className="mono muted mt-s">Certifications</p>
+          {certifications.map((c) => (
+            <p key={c.name}>
+              {c.name}
+              <span className="muted"> — {c.issuer}, {c.issued}</span>
+            </p>
+          ))}
         </Reveal>
 
         <div className="about__body">

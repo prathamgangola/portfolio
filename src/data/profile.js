@@ -15,10 +15,10 @@ export const profile = {
   available: true,
   headline: ['Engineering', 'enterprise systems', 'that quietly', 'just work.'],
   intro:
-    'Specialist at HCLTech, building license management, AI-assisted dashboards and access control for an enterprise cybersecurity platform. Before that, three years at Newgen shipping credit-scoring and onboarding systems for banks.',
+    'Specialist at HCLTech, building a license system, an AI agent that builds dashboards from plain-language requests, and client-aware access control for an enterprise cybersecurity platform. Before that, three years at Newgen shipping credit-scoring and onboarding systems for banks.',
   about: [
     'I work where business rules meet code — the scoring logic that decides a loan, the license check that decides who gets in, the dashboard permission that decides what someone sees.',
-    'My comfort zone is full-stack delivery: Java, JavaScript and SQL on the ground, MongoDB and an AI chatbot on the current platform. I own features end-to-end, from requirement analysis through UAT, SIT and production — and I write the documentation so the next person doesn’t have to guess.',
+    'My comfort zone is full-stack delivery: Java, JavaScript and SQL on the ground, Python, MongoDB and Google ADK on the current platform. I own features end-to-end, from requirement analysis through UAT, SIT and production — and I write the documentation so the next person doesn’t have to guess.',
   ],
 }
 
@@ -48,22 +48,213 @@ export const projects = [
   {
     id: '01',
     prototype: 'cybersecurity-platform', // folder under src/projects/
-    title: 'Enterprise Cybersecurity Management Platform',
+    tab: 'licenses', // which tab the shared prototype opens on
+    title: 'Enterprise License Management',
     org: 'HCLTech',
     period: '2025 — Now',
-    tags: ['Licensing', 'AI Chatbot', 'RBAC', 'MongoDB'],
-    lede: 'License management, an AI-assisted dashboard builder and role-aware access control.',
+    tags: ['Licensing', 'Python', 'MongoDB', 'On-prem'],
+    lede: 'A contract-based license system that controls who can run an on-premise cybersecurity platform.',
     points: [
-      'License system with unique key generation for client-specific access and entitlement control.',
-      'Validation logic enforcing expiry duration, active status and maximum users per licensed client.',
-      'AI-powered chatbot that assists users inside the dashboard builder.',
-      'Customisable dashboards, widgets, personas and user-specific views.',
-      'Role-based and user/agent-based dashboard access — users see only what they own, are assigned, or are permitted.',
-      'Client-specific personas designed from API docs, business requirements and customer use cases.',
+      'Redeem-license flow: the platform will not run or let anyone log in without a valid license.',
+      'Licenses generated from the contract (duration and number of users), bound to one client’s installation ID.',
+      'Tamper-resistant: a signed payload, so editing or renaming a license makes it fail.',
+      'Validation logic enforcing expiry, active status and maximum users per licensed client.',
+      'Redemption tracking: when each license was redeemed and how many users are in use.',
     ],
+    caseStudy: {
+      role: 'Sole developer of the license system, end to end.',
+      team: 'Solo: I built the license system on my own.',
+      stack: ['Python', 'MongoDB'],
+      problem:
+        'The platform is deployed on-premise in client environments, and nothing controlled how it was used. There was no licensing at all, so there was no way to tie usage to what a client had actually contracted for.',
+      ownership: [
+        'Designed and built the redeem-license flow: the platform must have a valid license redeemed before anyone can run it or log in.',
+        'Licenses are generated from the contract: the agreed duration (in years) and the agreed number of users.',
+        'Bound each license to the installation ID of one client deployment, so it works only for that client’s installation.',
+        'Made licenses tamper-resistant: editing a license file, or renaming it, makes it stop working.',
+        'Signed the license payload (client, expiry and user limit), so changing any of it fails signature verification.',
+        'Validated expiry and user count on the server side, not on the client.',
+        'Kept license data hashed or encrypted in storage rather than in plain form.',
+        'Made an expired license report itself as expired, so the state is clear to the user.',
+        'Built a collection that tracks every redemption: when it was redeemed (date and time) and how many of the licensed users are in use.',
+      ],
+      outcome: 'Shipped. On-prem client deployments now run under a contract-based license instead of with no usage control.',
+      decisions: [
+        'Signed the payload so the license carries its own proof: any edit breaks the signature, with no need to trust the file.',
+        'Enforced limits on the server, because anything checked only on the client can be bypassed.',
+      ],
+      approach: [
+        {
+          title: 'Start from the contract',
+          text: 'A license is the contract in a form the software can check, so it carries the two things a contract fixes: how long it lasts and how many users it covers.',
+        },
+        {
+          title: 'Tie it to the installation',
+          text: 'Each on-prem deployment has its own installation ID. The license is generated from that ID, so a license issued for one client can’t be reused on another install.',
+        },
+        {
+          title: 'Gate access at redemption',
+          text: 'The platform won’t run or let anyone log in until a valid license is redeemed, so licensing is enforced at the front door, not left to trust.',
+        },
+        {
+          title: 'Make usage visible',
+          text: 'Redemptions are recorded with their date and time and the users in use against the licensed total, so entitlement and actual usage can be checked.',
+        },
+        {
+          title: 'Renew against the installation ID',
+          text: 'To renew, the client gives us their installation ID and we generate a new license against it, so renewal stays bound to the same installation.',
+        },
+      ],
+    },
   },
   {
     id: '02',
+    slug: 'dashboard-builder-agent', // URL slug; defaults to `prototype` when omitted
+    prototype: 'cybersecurity-platform', // shares the platform prototype
+    tab: 'builder',
+    title: 'Dashboard Builder Agent',
+    org: 'HCLTech',
+    period: '2025 — Now',
+    tags: ['Google ADK', 'LLM Agent', 'Dashboards', 'RBAC'],
+    lede: 'An agent that turns a plain-language request into a dashboard, built from the platform’s existing widgets.',
+    points: [
+      'Built with Google ADK: users describe what they need in natural language and choose the LLM from a dropdown.',
+      'Uses LLM knowledge and live platform data to suggest which of the platform’s existing widgets fit the request.',
+      'Creates a new dashboard persona and adds the chosen widgets, or adds them to an existing dashboard.',
+      'Shows a preview of how the widgets will look before anything goes live, with one click to push it on or delete it.',
+      'Agent-created dashboards are user-based: visible only to their owner until made role-based.',
+      'Guard-rails by design: the agent cannot edit or delete role-based dashboards, and can delete only the user’s own.',
+    ],
+    caseStudy: {
+      role: 'Sole developer of the dashboard builder agent, end to end.',
+      team: 'Solo: I built the agent on my own.',
+      stack: ['Google ADK'],
+      problem:
+        'To build a dashboard, users had to search for widgets by hand to see whether one existed, then create a dashboard or add the widget to an existing one manually. And there was no way to have a persona just for yourself: dashboards were only shared through roles, so anything personal was visible more widely than intended.',
+      ownership: [
+        'Built the agent with Google ADK so users can ask for dashboards in natural language.',
+        'Made it suggest widgets by combining LLM knowledge with the platform’s own data, so it only offers widgets that already exist in the system.',
+        'Let the user pick from the suggestions; the agent then either creates a new dashboard and adds the widgets, or adds them to one of the user’s own existing dashboards.',
+        'Added a model dropdown, so users choose which of the available LLMs answers their query.',
+        'Gave the agent a small set of tools: list widgets, list dashboards, create a dashboard, add widgets to an existing one, and delete a dashboard.',
+        'Built a preview step: before a dashboard goes live, the user sees how the widgets will look, then deletes it or pushes it through with one click.',
+        'Kept everything the agent creates user-based: only the owner sees it until it is deliberately made role-based, after which the role sees its changes.',
+        'Limited what the agent may touch: it cannot edit or delete role-based dashboards, and it can delete only dashboards the current user created. It can only see that user’s own dashboards, so it has no way to reach anyone else’s.',
+      ],
+      approach: [
+        { title: 'Understand the request', text: 'The user states what they need in plain language, and the agent works out which kind of dashboard and widgets that implies.' },
+        { title: 'Suggest from what exists', text: 'Ask for “firewall widgets” and the agent uses its knowledge of what is related to firewalls, then lists only the matching widgets that are present in the platform today, rather than inventing new ones.' },
+        { title: 'Let the user choose', text: 'The user selects the widgets and decides whether they go on a new dashboard or an existing one.' },
+        { title: 'Preview before it goes live', text: 'Instead of making the persona live straight away, the agent shows how the widgets will look on the dashboard. The user then deletes it or pushes it forward.' },
+        { title: 'Act within the user’s scope', text: 'The agent creates the dashboard or adds the widgets. What it makes is user-based, so it stays private to that user.' },
+      ],
+      outcome: 'Shipped and used by our internal team of around 30–40 people: building a dashboard now takes a plain-language request instead of a manual search and setup.',
+      decisions: [
+        'A preview comes before anything goes live, so the user sees the result and approves it instead of discovering it afterwards.',
+        'Agent output is user-based by default, so an AI-generated dashboard never reaches other people without a deliberate promotion to role-based.',
+        'The agent is read-only on role-based dashboards: shared views are controlled by people, not by the agent.',
+        'Deletion is limited to the current user’s own dashboards, and the agent can’t even see other users’ dashboards, so a bad prompt can’t remove anyone else’s work.',
+      ],
+    },
+  },
+  {
+    id: '03',
+    slug: 'rbac-dashboard-improvements',
+    prototype: 'cybersecurity-platform', // shares the platform prototype
+    tab: 'access',
+    title: 'Dashboard Access & RBAC Improvements',
+    org: 'HCLTech',
+    period: '2025 — Now',
+    tags: ['RBAC', 'MongoDB', 'Indexing', 'Dashboards'],
+    lede: 'Client-aware filtering, safer dashboard visibility rules and faster loading on the platform’s access-control screens.',
+    points: [
+      'Role-based access control now filters dynamically by client: client, then datasets, then devices, then widgets and dashboards.',
+      'Once a dashboard is role-based it cannot be switched back to user-based.',
+      'User-based and agent-based dashboards stay out of other users’ sidebar and manage-rights lists.',
+      'Closed a functionality gap: widgets and personas are auto-selected under settings because they are already mapped to their dataset.',
+      'Indexed the filter fields and streamed large data, cutting load time from around 10 seconds to 2–4 seconds.',
+    ],
+    caseStudy: {
+      role: 'Developer of these improvements to the platform’s dashboards and RBAC.',
+      team: 'Mostly solo. The indexing work was done with a teammate, with the idea coming from me.',
+      stack: ['MongoDB'],
+      problem:
+        'The access-control screens listed everything in the database: every dataset, client, dashboard and widget, whether or not it applied to the client being configured. A widget or persona a user had just created also had to be ticked again in settings even though it was already mapped to its dataset, and large datasets made the UI slow to load.',
+      ownership: [
+        'Made RBAC filter dynamically by client, with both a backend query change and a UI change: for a client only its applicable datasets show, only the devices those datasets apply to, and only the widgets and dashboards that follow from them.',
+        'Restricted dashboard settings so a dashboard set to role-based can never be changed back to user-based.',
+        'Kept user-based and agent-based dashboards out of other users’ view, including the sidebar and the manage-rights list.',
+        'Fixed the functionality gap where a newly created widget or persona had to be ticked again in settings: it is auto-selected because it is already mapped to its dataset.',
+        'Proposed indexing the fields used to filter large data, and implemented it with a teammate together with streaming the data, cutting load time from around 10 seconds to 2–4 seconds.',
+      ],
+      approach: [
+        { title: 'Map the dependencies', text: 'A deployment has several clients, and datasets map the data from its source, either shared or created to a client’s requirements. Client, datasets, devices, widgets and dashboards depend on each other, and I used that mapping to decide what is applicable to a given client.' },
+        { title: 'Filter by client', text: 'The access-control UI now shows only what applies to the selected client, so it is much clearer than listing everything that exists.' },
+        { title: 'Lock the dashboard scope', text: 'Visibility rules were tightened: role-based is one-way, and user-based and agent-based dashboards stay private to their owner.' },
+        { title: 'Remove the manual step', text: 'Because new widgets and personas are already mapped to a dataset, they are auto-selected instead of needing a second tick.' },
+        { title: 'Speed up the data', text: 'Loading large data lagged, so I proposed indexing the fields it filters on. With a teammate we built it and streamed the data, cutting load time from around 10 seconds to 2–4 seconds.' },
+      ],
+      outcome: 'Shipped. The access-control screens are clearer, show only what applies to each client, and make the work faster, and large data loads in 2–4 seconds instead of around 10.',
+      decisions: [
+        'Filter by what applies to a client instead of listing everything: it is both clearer for users and less data to load.',
+        'Make role-based a one-way setting, so a shared dashboard can’t quietly be turned private again.',
+      ],
+    },
+  },
+  {
+    id: '04',
+    slug: 'licensing-service', // no `prototype`: this one is a real service, linked via `links`
+    title: 'Licensing Service',
+    org: 'Personal project',
+    period: '2026',
+    tags: ['Python', 'FastAPI', 'React', 'Ed25519'],
+    lede: 'An open, generic take on contract-based licensing for on-premise software, with an admin dashboard.',
+    points: [
+      'REST API that issues licenses bound to one installation ID, with a user limit and an expiry.',
+      'Licenses are signed with Ed25519, so editing any field fails verification.',
+      'Expiry, revocation and user limits are enforced on the server, and every redemption attempt is audited.',
+      'React admin dashboard: issue, renew and revoke licenses, view usage and logs, and try a redemption.',
+      '15 automated API tests; the README documents the threat model, including what it does not stop.',
+    ],
+    caseStudy: {
+      role: 'Designed and built the service and its admin dashboard.',
+      team: 'Solo personal project.',
+      stack: ['Python', 'FastAPI', 'SQLite', 'React', 'Vite'],
+      problem:
+        'Software installed at a customer’s site is easy to copy or tamper with, and nothing ties its use to what was contracted. I wanted to rebuild that licensing idea in the open, so the design and the code can be read.',
+      ownership: [
+        'Designed the API: issue, renew, revoke and redeem, plus an audit log and a public key endpoint.',
+        'Signed license payloads (tenant, installation, user limit, expiry) with Ed25519 so any edit invalidates them.',
+        'Bound each license to an installation ID and checked it on every redemption.',
+        'Kept the rules in a service layer free of HTTP, so they are tested directly with an injectable clock.',
+        'Wrote 15 tests covering binding, tampering, expiry, user limits, revocation, renewal, audit and admin auth.',
+        'Built the React admin dashboard, including a panel that plays the product so a visitor can try a redemption.',
+        'Wrote a threat model that states which attacks are stopped and which are not.',
+      ],
+      approach: [
+        { title: 'Start from the threats', text: 'I listed what a customer might try: editing a license, using it on another machine, rolling the clock back, keeping a revoked license. Each one maps to a check or an honest limitation.' },
+        { title: 'Make the license prove itself', text: 'The payload is signed with a private key that stays in the service, so the product ships only the public key and can’t forge licenses.' },
+        { title: 'Check state on the server', text: 'Revocation, expiry against the server clock and user counts are all checked server-side, because a signed file alone can’t be revoked.' },
+        { title: 'Keep the rules testable', text: 'The rules live in a service with an injectable clock, so expiry tests move time forward instead of waiting.' },
+        { title: 'Give operators a dashboard', text: 'The React dashboard shows usage against each limit and a log of every attempt, and lets an operator renew or revoke.' },
+      ],
+      decisions: [
+        'Ed25519 key pair rather than a shared HMAC secret: anything that can verify with a shared secret can also forge.',
+        'Server clock for expiry: this gives up fully offline operation in exchange for resisting clock changes.',
+        'SQLite for zero-setup; the data layer is isolated so moving to Postgres is a contained change.',
+        'A failed-signature attempt is logged without a license ID, because an unverified payload can’t be trusted to name one.',
+      ],
+    },
+  },
+]
+
+/**
+ * Not rendered. Earlier Newgen work with its (partly written) case studies and
+ * prototypes, kept so it can be re-added by moving an entry back into `projects`.
+ */
+export const archivedProjects = [
+  {
+    id: '04',
     prototype: 'coe-loan-scoring', // folder under src/projects/
     title: 'COE 2.0',
     org: 'Newgen Software',
@@ -76,9 +267,13 @@ export const projects = [
       'Optimised templates auto-dispatched at initiation, submission and other key stages.',
       'Standardised STLA (Straight Through Loan Application) classification on credit score, amount, adverse checks and deviations.',
     ],
+    caseStudy: {
+      role: 'Owned a specific task and its functionality within the team.',
+      team: 'Part of a team; I took one task and its functionality end to end.',
+    },
   },
   {
-    id: '03',
+    id: '05',
     prototype: 'onboarding-portal', // folder under src/projects/
     title: 'Global Customer Onboarding Portal',
     org: 'Newgen Software',
@@ -92,7 +287,7 @@ export const projects = [
     ],
   },
   {
-    id: '04',
+    id: '06',
     prototype: 'credit-scoring', // folder under src/projects/
     title: 'Credit Scoring Module',
     org: 'Newgen Software',
@@ -103,7 +298,30 @@ export const projects = [
       'Identified key creditworthiness factors — age, education, income — weighted by loan type.',
       'Algorithms analysing historical data to predict risk and grade applicants.',
       'Built to scale with growing application volume while staying simple for staff.',
+      'Replaced a manual, in-branch calculation with an automated score, so banking staff get answers faster.',
     ],
+    caseStudy: {
+      role: 'Developer on the credit scoring module.',
+      team: 'A team of 5–6 developers, each owning their own functionality or task.',
+      stack: ['JavaScript', 'Java', 'SQL'],
+      problem:
+        'Banks scored customers by hand. A customer had to visit the branch, and a staff member worked out the credit score on their own from the bank’s metrics. It was slow and left a lot of day-to-day work for the bank’s employees.',
+      ownership: [
+        'Built the scoring around the factors the bank’s metrics specified, such as age, education and income, weighted by loan type. Salary was a key deciding factor in the resulting score.',
+        'Implemented algorithms that analyse past data, including an existing customer’s banking history with the bank, to predict credit risk.',
+        'Validated on the front end in JavaScript, and on the back end in Java, which also reads the data from the database over SQL.',
+        'Fetched the bureau score so the credit score is accurate and current rather than estimated.',
+        'Fed the score into the straight-through loan application (STLA) step: when it meets the range the bank’s metrics expect, the following steps are skipped and the application moves straight on, also taking in the loan amount and any deviations.',
+      ],
+      approach: [
+        { title: 'Start from the bank’s metrics', text: 'Each bank supplies the matrix that defines what counts, so the module follows those factors and their weights instead of imposing its own.' },
+        { title: 'Weigh income and history', text: 'Income, including salary, is one of the deciding factors. For existing customers, banking history with the bank is analysed to predict credit risk.' },
+        { title: 'Bring in the bureau score', text: 'The bureau score is fetched so the credit score reflects current, accurate data.' },
+        { title: 'Skip steps when the score qualifies', text: 'A score within the expected range lets the application skip the next steps and go straight through, subject to the loan amount and deviations.' },
+      ],
+      outcome:
+        'The manual process was eliminated. In a banking domain with very large application volumes, scoring became much faster for the bank and eased day-to-day work for banking employees.',
+    },
   },
 ]
 
@@ -112,3 +330,8 @@ export const education = {
   degree: 'Bachelor of Technology',
   place: 'Dehradun, Uttarakhand',
 }
+
+export const certifications = [
+  { name: 'Microsoft Certified: Azure AI Fundamentals', issuer: 'Microsoft', issued: 'May 2026' },
+  { name: 'Microsoft Certified: Azure Fundamentals', issuer: 'Microsoft', issued: 'Aug 2025' },
+]

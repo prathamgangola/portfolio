@@ -338,7 +338,7 @@ ul, ol { list-style: none; }
 .work__detail { padding: var(--space-3) 0 var(--space-6); row-gap: var(--space-6); }
 .work__lede { grid-column: 1 / span 6; padding-left: calc(4rem + var(--space-4)); display: flex; flex-direction: column; gap: var(--space-5); }
 .work__points { grid-column: 8 / span 5; }
-.work__demo { margin-top: var(--space-2); }
+.work__demo { margin-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .tag {
@@ -355,6 +355,36 @@ ul, ol { list-style: none; }
 }
 .section--ink ::selection { background: var(--selection-background); }
 
+
+
+/* ==========================================================================
+   Case study page (#/work/<slug>)
+   ========================================================================== */
+.case { padding-top: calc(var(--space-10) + 2rem); padding-bottom: var(--space-10); }
+.case__back { display: inline-block; margin-bottom: var(--space-7); }
+.case__head { display: flex; flex-direction: column; gap: var(--space-4); max-width: 60rem; }
+.case__title { font-size: var(--fs-h2); letter-spacing: -0.03em; }
+.case__lede { max-width: 40ch; }
+.case__links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.case__facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--gutter);
+  margin-block: var(--space-8); padding-block: var(--space-4);
+  border-block: 1px solid var(--work-row-border);
+}
+.case__fact dd { margin-top: var(--space-2); }
+.case__block { padding-block: var(--space-6); border-top: 1px solid var(--work-row-border); row-gap: var(--space-4); }
+.case__label { grid-column: 1 / span 3; }
+.case__body { grid-column: 4 / span 7; display: flex; flex-direction: column; gap: var(--space-4); }
+.case__steps { display: flex; flex-direction: column; gap: var(--space-5); counter-reset: step; }
+.case__steps li { counter-increment: step; display: grid; gap: var(--space-2); }
+.case__steps li h3 { font-size: var(--fs-statement); }
+.case__steps li h3::before { content: counter(step, decimal-leading-zero) ' '; font-family: var(--font-mono); font-size: 0.6em; color: var(--work-row-open-title-text); }
+.case__proto { padding-top: var(--space-6); border-top: 1px solid var(--work-row-border); }
+.case__proto .case__label { margin-bottom: var(--space-4); }
+.case__next { margin-top: var(--space-8); border-top: 1px solid var(--work-row-border); padding-top: var(--space-5); }
+.case__next a { display: flex; flex-direction: column; gap: var(--space-2); }
+.case__next .display { font-size: var(--fs-statement); transition: transform var(--dur-base) var(--ease-out); }
+.case__next a:hover .display { transform: translateX(0.4rem); }
 
 /* ==========================================================================
    Contact / footer
@@ -389,6 +419,7 @@ ul, ol { list-style: none; }
    Responsive
    ========================================================================== */
 @media (max-width: 1024px) {
+  .case__label, .case__body { grid-column: 1 / -1; }
   .about__label { grid-column: 1 / -1; }
   .about__body { grid-column: 1 / -1; }
   .exp { grid-template-columns: 1fr; gap: var(--space-8); }
@@ -416,6 +447,8 @@ ul, ol { list-style: none; }
 @media (max-width: 560px) {
   .contact__actions { flex-direction: column; align-items: stretch; }
   .pill { width: 100%; justify-content: center; }
+  .work__demo, .case__links { flex-direction: column; align-items: stretch; }
+  .case__links .pill { width: 100%; justify-content: center; }
   .lab-actions { flex-direction: column; align-items: stretch; }
   .lab-actions > [data-slot='button'] { width: 100%; margin-left: 0; }
 }

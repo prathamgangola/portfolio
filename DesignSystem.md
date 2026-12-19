@@ -217,6 +217,9 @@ Primary: accent background, white text, lifts 2px on hover. Ghost: hairline bord
 ### Prototype lab (dialog)
 "Try the prototype" is a `.pill` in the project panel. It opens a near-full-screen shadcn `Dialog` with a mono kicker, display title and a scrolling body. Inside, groups are `LabSection`s: a hairline top rule, a mono uppercase label, then content. Panels are hairline-bordered rectangles — no cards or shadows. Status is a dot + text (`Status`), never coloured text. Every prototype shows a `SampleNotice` stating the data is illustrative.
 
+### Case study page
+`.case` page at `#/work/<slug>`: mono back link, mono meta line, `h1.display` title, lede and tags, then a hairline-bordered facts strip (role, team, duration, stack; `dl`). Narrative blocks use the 12-col grid: a mono label (cols 1-3) and body (cols 4-10), separated by hairlines; approach steps are numbered with an accent mono counter. The prototype sits under a mono "Try it" label inside `.lab`. Optional `links` render as ghost pills under the tags. Ends with a "Next project" link. Colours reuse `--work-row-*` tokens; no new tokens. On ≤1024px label and body stack.
+
 ### Footer wordmark
 The full name at viewport width, set at `-0.06em` tracking, with the surname in italic serif.
 

@@ -5,7 +5,19 @@ import DashboardBuilder from './DashboardBuilder'
 import LicenseManager from './LicenseManager'
 
 /** Prototype: Enterprise Cybersecurity Management Platform (HCLTech). */
-export default function CybersecurityPlatform() {
+const panels = { licenses: LicenseManager, builder: DashboardBuilder, access: AccessControl }
+
+export default function CybersecurityPlatform({ tab }) {
+  // A project page that names a tab shows just that part of the platform.
+  const Panel = panels[tab]
+  if (Panel) {
+    return (
+      <div className="grid gap-6">
+        <SampleNotice />
+        <Panel />
+      </div>
+    )
+  }
   return (
     <div className="grid gap-6">
       <SampleNotice />
