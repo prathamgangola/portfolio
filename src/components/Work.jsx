@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { projects } from '../data/profile'
 import Reveal from './Reveal'
-import PrototypeDialog from './PrototypeDialog'
 import { workHref } from '../hooks/useRoute'
 
 /** Index-style project list. Each row expands as an accordion to reveal details. */
@@ -41,10 +40,9 @@ export default function Work() {
                         {p.tags.map((t) => <span className="tag mono" key={t}>{t}</span>)}
                       </div>
                       <div className="work__demo">
-                        <a className="pill" href={workHref(p.slug ?? p.prototype)} aria-label={`Read the ${p.title} case study`}>
-                          Case study <span aria-hidden="true">→</span>
+                        <a className="pill" href={workHref(p.slug ?? p.prototype)} aria-label={`View the ${p.title} case study`}>
+                          View case study <span aria-hidden="true">→</span>
                         </a>
-                        <PrototypeDialog project={p} />
                         {p.links?.map((l) => (
                           <a key={l.href} className="pill pill--ghost" href={l.href} target="_blank" rel="noreferrer">
                             {l.label} <span aria-hidden="true">↗</span>

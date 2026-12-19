@@ -1,18 +1,18 @@
 import { test, expect } from '@playwright/test'
 
-/** Expand a project row (if needed) and open its prototype dialog. */
+const SLUGS = {
+  'Enterprise License': 'cybersecurity-platform',
+  'Dashboard Builder Agent': 'dashboard-builder-agent',
+  'Dashboard Access': 'rbac-dashboard-improvements',
+  'COE 2.0 & Credit Scoring': 'coe-credit-scoring',
+}
+
+/** Open a project's case-study page and return its inline prototype. */
 async function openPrototype(page, title) {
-  await page.goto('/')
-  const row = page.locator('.work__row', { hasText: title })
-  if ((await row.locator('.work__summary').getAttribute('aria-expanded')) !== 'true') {
-    await row.locator('.work__summary').click()
-  }
-  const trigger = row.getByRole('button', { name: /Try the .* prototype/ })
-  await trigger.scrollIntoViewIfNeeded()
-  await trigger.click()
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toBeVisible()
-  return dialog
+  await page.goto(`/#/work/${SLUGS[title]}`)
+  const lab = page.locator('.case__lab')
+  await expect(lab).toBeVisible()
+  return lab
 }
 
 test('cybersecurity platform: license validation reacts to user limit and expiry', async ({ page }) => {
@@ -52,9 +52,9 @@ test('rbac improvements: access view follows identity', async ({ page }) => {
   await expect(items.nth(2)).toHaveAttribute('data-allowed', 'true')
 })
 
-// Archived project (not on the site): re-enable if it returns to `projects`.
-test.skip('COE 2.0: zero bureau score reallocates its weight', async ({ page }) => {
-  const d = await openPrototype(page, 'COE 2.0')
+test('COE 2.0: zero bureau score reallocates its weight', async ({ page }) => {
+  const d = await openPrototype(page, 'COE 2.0 & Credit Scoring')
+  await d.getByRole('tab', { name: /COE 2.0/ }).click()
   await expect(d.getByTestId('weight-bureau')).toContainText('weight 50%')
   await d.getByRole('slider', { name: 'Bureau score' }).focus()
   await page.keyboard.press('Home')
@@ -62,9 +62,9 @@ test.skip('COE 2.0: zero bureau score reallocates its weight', async ({ page }) 
   await expect(d.getByTestId('weight-banking')).toContainText('weight 60%')
 })
 
-// Archived project (not on the site): re-enable if it returns to `projects`.
-test.skip('COE 2.0: STLA flips to manual review on adverse checks; templates dispatch', async ({ page }) => {
-  const d = await openPrototype(page, 'COE 2.0')
+test('COE 2.0: STLA flips to manual review on adverse checks; templates dispatch', async ({ page }) => {
+  const d = await openPrototype(page, 'COE 2.0 & Credit Scoring')
+  await d.getByRole('tab', { name: /COE 2.0/ }).click()
   await expect(d.getByTestId('stla-verdict')).toHaveText('Straight through')
   await d.getByRole('switch', { name: 'Adverse checks found' }).click()
   await expect(d.getByTestId('stla-verdict')).toHaveText('Manual review')
@@ -103,9 +103,8 @@ test.skip('onboarding portal: back office rejects a duplicate document', async (
   await expect(d.getByTestId('rejection')).toContainText('already in the queue')
 })
 
-// Archived project (not on the site): re-enable if it returns to `projects`.
-test.skip('credit scoring: grade responds to income and loan-type weights', async ({ page }) => {
-  const d = await openPrototype(page, 'Credit Scoring Module')
+test('credit scoring: grade responds to income and loan-type weights', async ({ page }) => {
+  const d = await openPrototype(page, 'COE 2.0 & Credit Scoring')
   const before = await d.getByTestId('risk-score').innerText()
   await d.getByRole('slider', { name: 'Annual income in lakh' }).focus()
   await page.keyboard.press('End')
@@ -114,10 +113,12 @@ test.skip('credit scoring: grade responds to income and loan-type weights', asyn
   await expect(d.getByTestId('batch-row')).toHaveCount(5)
 })
 
-test('prototype dialog follows the dark theme through tokens', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' })
-  const d = await openPrototype(page, 'Enterprise License')
-  await expect(d).toHaveCSS('background-color', 'rgb(18, 18, 17)')
+test('inline prototype follows the theme through tokens', async ({ page }) => {
+  const lab = await openPrototype(page, 'Enterprise License')
+  const light = await lab.evaluate((e) => getComputedStyle(e).color)
+  await page.locator('.theme-toggle').click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect.poll(() => lab.evaluate((e) => getComputedStyle(e).color)).not.toBe(light)
 })
 
 test('spacing tokens are defined in L0 primitives', async ({ page }) => {

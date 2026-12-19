@@ -76,3 +76,25 @@ export function templateFor(stage, stla) {
     ? 'Straight-through — pre-approved offer issued without manual review'
     : 'Referred — case routed to a credit officer with the failed rules attached'
 }
+
+/**
+ * Stage-template run as an explicit state machine.
+ *   idle --ADVANCE--> running --ADVANCE--> ... --ADVANCE--> complete
+ *   any state --RESET--> idle
+ * The dispatch log is the single source of truth: the current stage is log.length - 1.
+ */
+export const IDLE_RUN = { status: 'idle', log: [] }
+
+export function runReducer(state, action) {
+  switch (action.type) {
+    case 'ADVANCE': {
+      if (state.status === 'complete') return state
+      const log = [...state.log, { stage: STAGES[state.log.length], text: action.text }]
+      return { status: log.length === STAGES.length ? 'complete' : 'running', log }
+    }
+    case 'RESET':
+      return IDLE_RUN
+    default:
+      return state
+  }
+}

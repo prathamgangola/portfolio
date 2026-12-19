@@ -1,15 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { profile, YEAR } from '../data/profile'
 import Reveal from './Reveal'
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState('idle') // 'idle' | 'copied'
+
+  // The only way back to 'idle' is this timer, and it is cancelled if we leave early.
+  useEffect(() => {
+    if (copyStatus !== 'copied') return
+    const t = setTimeout(() => setCopyStatus('idle'), 1800)
+    return () => clearTimeout(t)
+  }, [copyStatus])
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      setCopyStatus('copied')
     } catch {
       window.location.href = `mailto:${profile.email}`
     }
@@ -28,7 +34,7 @@ export default function Contact() {
             <span aria-hidden="true">↗</span>
           </a>
           <button className="pill pill--ghost mono" onClick={copy} aria-live="polite">
-            {copied ? 'Copied ✓' : 'Copy email'}
+            {copyStatus === 'copied' ? 'Copied ✓' : 'Copy email'}
           </button>
         </Reveal>
 

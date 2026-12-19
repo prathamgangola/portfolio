@@ -9,7 +9,7 @@ How the portfolio is put together as a system: what it must do, how its parts fi
 | Type | Requirement |
 |---|---|
 | Functional | Single page with sections: Hero, About, Experience, Work, Contact |
-| Functional | Project accordion; each project can open an interactive prototype in a dialog |
+| Functional | Project accordion with one call to action per project; each project has a case-study page that embeds its interactive prototype |
 | Functional | Light/dark theme: follows the OS, remembers an explicit choice, animated switch |
 | Functional | Live IST clock, copy-email, scroll progress, scroll-reveal |
 | Quality | First load stays small; heavy UI code (Radix/shadcn) loads only on demand |
@@ -70,7 +70,7 @@ Dependencies point downward only. Content knows nothing about UI. Prototype logi
  │   ├─ <Hero/>        masked line-by-line headline
  │   ├─ <About/>       statement + stats
  │   ├─ <Experience/>  timeline of roles
- │   └─ <Work/>        accordion of projects ──▶ <PrototypeDialog/> ──▶ lazy prototype
+ │   └─ <Work/>        accordion of projects ──▶ #/work/<slug> ──▶ <CaseStudy/> ──▶ lazy prototype
  └─ <Contact/>    CTA · copy-email · wordmark (always-dark "ink" section)
 ```
 
@@ -79,8 +79,8 @@ Dependencies point downward only. Content knows nothing about UI. Prototype logi
 | `Nav` | Navigation, clock, progress | `open` (mobile menu) |
 | `ThemeToggle` | Theme switch and persistence | `theme` |
 | `Work` | Project accordion | `openId` (first project open by default) |
-| `PrototypeDialog` | Dialog shell that hosts a lazy prototype | Radix dialog open state |
-| `Contact` | Copy-email feedback | `copied` |
+| `CaseStudy` | PRD-style project page that hosts a lazy prototype | none (route comes from `useRoute`) |
+| `Contact` | Copy-email feedback | `copyStatus` (`idle` / `copied`) |
 | `Reveal` | Polymorphic wrapper that applies `useReveal` | none (`visible` comes from the hook) |
 
 There is no global store, context, or router. State is local and tiny, and nothing is shared across sections. Adding a state library would add cost with no benefit.
@@ -103,7 +103,7 @@ Project {
 ```
 
 - **Single source of truth:** changing copy means editing one file. No fetching, loading states or error states exist.
-- **Link between content and code:** `project.prototype` is a key into the registry in `projects/index.js`. A missing key makes `PrototypeDialog` render nothing, so the project row works without a demo.
+- **Link between content and code:** `project.prototype` is a key into the registry in `projects/index.js`. A project with no `prototype` simply has no prototype section on its case-study page.
 
 ## 5. Key design decisions
 
@@ -125,7 +125,7 @@ Project {
 ```
 HTML parsed
   └─ inline script in <head> (blocking, tiny)
-       ├─ read localStorage.theme  (fallback: prefers-color-scheme)
+       ├─ read localStorage.theme  (dark only if explicitly chosen; otherwise light)
        ├─ set <html data-theme>
        └─ set <meta name="theme-color"> literal hex
   └─ CSS loads: primitives → semantic → components → tokens → shadcn → index.css
@@ -150,14 +150,14 @@ The page recolors because only L1 token values change under `:root[data-theme='d
 ### 6.3 Opening a prototype
 
 ```
-click "Try the prototype"
-  └─ Radix Dialog opens (focus trap, Esc, aria roles)
+open a case study (#/work/<slug>)
+  └─ <CaseStudy/> renders the narrative
        └─ <Suspense fallback="Loading prototype…">
             └─ dynamic import('./projects/<slug>')   ← network fetch of a chunk, once
                  └─ prototype renders; all state is local and in memory
 ```
 
-Closing the dialog discards prototype state. Nothing is persisted.
+Leaving the page discards prototype state. Nothing is persisted.
 
 ### 6.4 Scroll reveal
 
@@ -196,7 +196,7 @@ Rules: all data is labelled sample (`SampleNotice`); colors go through tokens; l
 - Skip link, landmarks, visible `:focus-visible` ring, `aria-expanded`/`aria-controls` on the accordion.
 - The hero `<h1>` carries a full `aria-label`, and the decorative line spans are `aria-hidden`.
 - `prefers-reduced-motion`: reveals are immediate, transitions are about 0 ms, and the theme switch skips View Transitions.
-- Radix primitives provide dialog focus management and keyboard handling.
+- Radix primitives provide keyboard handling for the prototype controls.
 - Muted text color is used only for small meta labels, never body copy.
 
 ### Responsiveness
@@ -207,7 +207,7 @@ Rules: all data is labelled sample (`SampleNotice`); colors go through tokens; l
 | Failure | Behaviour |
 |---|---|
 | Google Fonts blocked/slow | System fallback fonts render; layout stays usable |
-| `localStorage` unavailable | Pre-paint script catches the error; theme falls back to the OS setting |
+| `localStorage` unavailable | Pre-paint script catches the error; theme falls back to light |
 | View Transitions unsupported | Theme switches instantly |
 | Clipboard API fails | Copy-email falls back to `mailto:` |
 | Prototype chunk fails to load | The dialog stays on the loading status. There is no error boundary yet (see §11) |

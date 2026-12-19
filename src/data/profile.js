@@ -246,6 +246,49 @@ export const projects = [
       ],
     },
   },
+  {
+    id: '05',
+    slug: 'coe-credit-scoring',
+    prototype: 'lending', // credit scoring + COE 2.0 tabs
+    title: 'COE 2.0 & Credit Scoring',
+    org: 'Newgen Software',
+    period: '2023 — 2025',
+    tags: ['Lending', 'Scoring', 'Java', 'JavaScript', 'SQL'],
+    lede: 'Replacing a paper-based credit assessment with an automated scoring engine and straight-through loan processing for a bank.',
+    points: [
+      'Credit scoring from the bank’s own metrics: age, education and income, weighted by loan type, with salary a key factor.',
+      'Risk prediction from past data and an existing customer’s banking history, plus the bureau score for an accurate, current result.',
+      'COE 2.0: dynamic scoring that re-weights on the bureau score and reallocates when it is zero; new banking-history fields feed the enhanced model.',
+      'STLA (Straight Through Loan Application): classification on credit score, loan amount, adverse checks and deviations. A qualifying score skips the next steps.',
+      'Templates are auto-dispatched at initiation, submission and other key stages.',
+      'Replaced a manual, in-branch calculation, speeding up a bank’s high-volume day-to-day work.',
+    ],
+    caseStudy: {
+      role: 'Developer on the credit scoring module and its COE 2.0 enhancements.',
+      team: 'A small team: two of us worked on it together.',
+      duration: '2023 — 2025',
+      stack: ['JavaScript', 'Java', 'SQL'],
+      problem:
+        'The bank had no system for this at all: credit assessment was entirely on paper and manual. A customer visited the branch and a member of staff worked out the score by hand from the bank’s metrics, which was slow in a domain with very high application volumes.',
+      ownership: [
+        'Built the scoring around the bank’s own metrics: age, education and income weighted by loan type, with salary a key deciding factor.',
+        'Implemented the risk algorithms that analyse past data, including an existing customer’s banking history, and fetched the bureau score so results are accurate and current.',
+        'Delivered COE 2.0: dynamic scoring that re-weights on the bureau score and reallocates the weight when it is zero, with new banking-history fields feeding the enhanced model.',
+        'Delivered STLA: applications are classified on credit score, loan amount, adverse checks and deviations, and a qualifying score skips the next steps.',
+        'Optimised templates that are auto-dispatched at initiation, submission and other key stages.',
+        'Wrote the front end in JavaScript, and the back-end services in Java and SQL that read and process the data.',
+      ],
+      approach: [
+        { title: 'Treat the bank’s rules as the spec', text: 'The scoring factors, weights and thresholds came from the bank. We were the layer that turned the requirements they shared into a working solution, so we built to their metrics instead of inventing our own.' },
+        { title: 'Score from the factors and history', text: 'Factors such as age, education and income are weighted by loan type, and an existing customer’s banking history and the bureau score are brought in to predict risk.' },
+        { title: 'Keep the score meaningful when data is missing', text: 'With COE 2.0, the weights re-balance on the bureau score, and when it is zero its weight is reallocated instead of dragging the result down.' },
+        { title: 'Let good applications go straight through', text: 'STLA classifies on score, amount, adverse checks and deviations, so applications that meet the bank’s criteria skip the following steps.' },
+        { title: 'Automate the paperwork', text: 'Templates are dispatched automatically at the key stages of an application.' },
+      ],
+      outcome:
+        'Shipped to the bank. The paper-based, manual process was replaced, making scoring much faster and easing the day-to-day work of banking staff.',
+    },
+  },
 ]
 
 /**
@@ -253,25 +296,6 @@ export const projects = [
  * prototypes, kept so it can be re-added by moving an entry back into `projects`.
  */
 export const archivedProjects = [
-  {
-    id: '04',
-    prototype: 'coe-loan-scoring', // folder under src/projects/
-    title: 'COE 2.0',
-    org: 'Newgen Software',
-    period: '2024 — 2025',
-    tags: ['Lending', 'Scoring', 'SQL'],
-    lede: 'A dynamic loan-scoring engine and straight-through processing rules.',
-    points: [
-      'Dynamic scoring module that re-weights output on bureau score — and reallocates when the score is zero.',
-      'New banking-history fields feeding an enhanced credit-scoring model.',
-      'Optimised templates auto-dispatched at initiation, submission and other key stages.',
-      'Standardised STLA (Straight Through Loan Application) classification on credit score, amount, adverse checks and deviations.',
-    ],
-    caseStudy: {
-      role: 'Owned a specific task and its functionality within the team.',
-      team: 'Part of a team; I took one task and its functionality end to end.',
-    },
-  },
   {
     id: '05',
     prototype: 'onboarding-portal', // folder under src/projects/
@@ -285,43 +309,6 @@ export const archivedProjects = [
       'Portal and back-office validation in JavaScript and Java.',
       'SQL pipeline capturing portal input and transferring it securely to back-office staff.',
     ],
-  },
-  {
-    id: '06',
-    prototype: 'credit-scoring', // folder under src/projects/
-    title: 'Credit Scoring Module',
-    org: 'Newgen Software',
-    period: '2023',
-    tags: ['Risk', 'Algorithms'],
-    lede: 'Weighting creditworthiness by loan type and grading applicant risk.',
-    points: [
-      'Identified key creditworthiness factors — age, education, income — weighted by loan type.',
-      'Algorithms analysing historical data to predict risk and grade applicants.',
-      'Built to scale with growing application volume while staying simple for staff.',
-      'Replaced a manual, in-branch calculation with an automated score, so banking staff get answers faster.',
-    ],
-    caseStudy: {
-      role: 'Developer on the credit scoring module.',
-      team: 'A team of 5–6 developers, each owning their own functionality or task.',
-      stack: ['JavaScript', 'Java', 'SQL'],
-      problem:
-        'Banks scored customers by hand. A customer had to visit the branch, and a staff member worked out the credit score on their own from the bank’s metrics. It was slow and left a lot of day-to-day work for the bank’s employees.',
-      ownership: [
-        'Built the scoring around the factors the bank’s metrics specified, such as age, education and income, weighted by loan type. Salary was a key deciding factor in the resulting score.',
-        'Implemented algorithms that analyse past data, including an existing customer’s banking history with the bank, to predict credit risk.',
-        'Validated on the front end in JavaScript, and on the back end in Java, which also reads the data from the database over SQL.',
-        'Fetched the bureau score so the credit score is accurate and current rather than estimated.',
-        'Fed the score into the straight-through loan application (STLA) step: when it meets the range the bank’s metrics expect, the following steps are skipped and the application moves straight on, also taking in the loan amount and any deviations.',
-      ],
-      approach: [
-        { title: 'Start from the bank’s metrics', text: 'Each bank supplies the matrix that defines what counts, so the module follows those factors and their weights instead of imposing its own.' },
-        { title: 'Weigh income and history', text: 'Income, including salary, is one of the deciding factors. For existing customers, banking history with the bank is analysed to predict credit risk.' },
-        { title: 'Bring in the bureau score', text: 'The bureau score is fetched so the credit score reflects current, accurate data.' },
-        { title: 'Skip steps when the score qualifies', text: 'A score within the expected range lets the application skip the next steps and go straight through, subject to the loan amount and deviations.' },
-      ],
-      outcome:
-        'The manual process was eliminated. In a banking domain with very large application volumes, scoring became much faster for the bank and eased day-to-day work for banking employees.',
-    },
   },
 ]
 

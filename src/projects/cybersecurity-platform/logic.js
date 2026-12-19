@@ -84,3 +84,26 @@ export function assistantReply(text, { widgets, catalog, personas }) {
   }
   return { reply: 'I didn’t catch that. Try “add endpoint health” or type “help”.' }
 }
+
+/**
+ * Dashboard builder state as one reducer: persona, canvas widgets and chat change together.
+ * Actions: persona, add, remove, turn (a user message plus the assistant's reply and action).
+ */
+export function builderReducer(state, action, personas) {
+  switch (action.type) {
+    case 'persona':
+      return { ...state, persona: action.id, widgets: personas.find((p) => p.id === action.id).widgets }
+    case 'add':
+      return { ...state, widgets: [...state.widgets, action.id] }
+    case 'remove':
+      return { ...state, widgets: state.widgets.filter((id) => id !== action.id) }
+    case 'clear':
+      return { ...state, widgets: [] }
+    case 'turn': {
+      const next = action.effect ? builderReducer(state, action.effect, personas) : state
+      return { ...next, chat: [...state.chat, { from: 'user', text: action.text }, { from: 'bot', text: action.reply }] }
+    }
+    default:
+      return state
+  }
+}

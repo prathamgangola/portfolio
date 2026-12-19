@@ -72,7 +72,7 @@ Named hue + step. Lower = lighter. Never named by purpose.
 
 ### L1 — Semantic (`semantic.css`)
 
-Light is the default. `:root[data-theme='dark']` re-points the same names, so **theming only ever edits this file.**
+Light is the default, always: the OS colour scheme is ignored, and dark applies only after the visitor uses the nav toggle. `:root[data-theme='dark']` re-points the same names, so **theming only ever edits this file.**
 
 | Group | Token | Light → | Dark → | Use |
 |---|---|---|---|---|
@@ -214,11 +214,11 @@ Pill, 1px `--tag-default-border` border, 11px mono.
 ### Pill button
 Primary: accent background, white text, lifts 2px on hover. Ghost: hairline border, fills with paper on hover.
 
-### Prototype lab (dialog)
-"Try the prototype" is a `.pill` in the project panel. It opens a near-full-screen shadcn `Dialog` with a mono kicker, display title and a scrolling body. Inside, groups are `LabSection`s: a hairline top rule, a mono uppercase label, then content. Panels are hairline-bordered rectangles — no cards or shadows. Status is a dot + text (`Status`), never coloured text. Every prototype shows a `SampleNotice` stating the data is illustrative.
+### Prototype lab (inline)
+The prototype sits inline on the case-study page, under a mono "Prototype · try it" label, inside `.lab case__lab`. Inside, groups are `LabSection`s: a hairline top rule, a mono uppercase label, then content. Panels are hairline-bordered rectangles — no cards or shadows. Status is a dot + text (`Status`), never coloured text. Every prototype shows a `SampleNotice` stating the data is illustrative.
 
 ### Case study page
-`.case` page at `#/work/<slug>`: mono back link, mono meta line, `h1.display` title, lede and tags, then a hairline-bordered facts strip (role, team, duration, stack; `dl`). Narrative blocks use the 12-col grid: a mono label (cols 1-3) and body (cols 4-10), separated by hairlines; approach steps are numbered with an accent mono counter. The prototype sits under a mono "Try it" label inside `.lab`. Optional `links` render as ghost pills under the tags. Ends with a "Next project" link. Colours reuse `--work-row-*` tokens; no new tokens. On ≤1024px label and body stack.
+`.case` page at `#/work/<slug>`: mono back link, mono meta line, `h1.display` title, lede and tags, then a hairline-bordered facts strip (role, team, duration, stack; `dl`). Order reads like a short PRD: problem statement, my role, the prototype, how I solved it, trade-offs, outcome. Narrative blocks use the 12-col grid: a mono label (cols 1-3) and body (cols 4-10), separated by hairlines; approach steps are numbered with an accent mono counter. The prototype sits under a mono "Try it" label inside `.lab`. Optional `links` render as ghost pills under the tags. Ends with a "Next project" link. Colours reuse `--work-row-*` tokens; no new tokens. On ≤1024px label and body stack.
 
 ### Footer wordmark
 The full name at viewport width, set at `-0.06em` tracking, with the surname in italic serif.

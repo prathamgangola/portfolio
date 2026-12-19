@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useReducer, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { Field, LabSection, Meter, SampleNotice, Status } from '../shared/ui'
-import { DEFAULT_RULES, DEFAULT_WEIGHTS, STAGES, classify, scoreApplication, templateFor } from './logic'
+import { DEFAULT_RULES, DEFAULT_WEIGHTS, IDLE_RUN, STAGES, classify, runReducer, scoreApplication, templateFor } from './logic'
 
 const inr = (n) => n.toLocaleString('en-IN')
 const num = (v) => (v === '' ? 0 : Number(v))
@@ -27,20 +27,15 @@ export default function CoeLoanScoring() {
   const [app, setApp] = useState(START)
   const [weights, setWeights] = useState(DEFAULT_WEIGHTS)
   const [rules, setRules] = useState(DEFAULT_RULES)
-  const [stage, setStage] = useState(-1)
-  const [dispatched, setDispatched] = useState([])
+  const [run, dispatch] = useReducer(runReducer, IDLE_RUN)
+  const stage = run.log.length - 1 // index of the last dispatched stage
 
   const set = (key) => (value) => setApp((a) => ({ ...a, [key]: value }))
   const { parts, eff, score, reallocated } = scoreApplication(app, weights)
   const { stla, checks } = classify(app, score, rules)
 
-  const advance = () => {
-    const next = stage + 1
-    if (next >= STAGES.length) return
-    setStage(next)
-    setDispatched((d) => [...d, { stage: STAGES[next], text: templateFor(next, stla) }])
-  }
-  const reset = () => { setStage(-1); setDispatched([]) }
+  const advance = () => dispatch({ type: 'ADVANCE', text: templateFor(run.log.length, stla) })
+  const reset = () => dispatch({ type: 'RESET' })
 
   return (
     <div className="grid gap-6">
@@ -148,13 +143,13 @@ export default function CoeLoanScoring() {
               ))}
             </ol>
             <div className="lab-actions flex gap-2">
-              <Button size="sm" onClick={advance} disabled={stage >= STAGES.length - 1}>
-                {stage < 0 ? 'Start application' : 'Advance stage'}
+              <Button size="sm" onClick={advance} disabled={run.status === 'complete'}>
+                {run.status === 'idle' ? 'Start application' : 'Advance stage'}
               </Button>
-              <Button size="sm" variant="outline" onClick={reset} disabled={stage < 0}>Reset</Button>
+              <Button size="sm" variant="outline" onClick={reset} disabled={run.status === 'idle'}>Reset</Button>
             </div>
             <ul className="mt-4 grid gap-2 text-sm" data-testid="dispatch-log">
-              {dispatched.map((d) => (
+              {run.log.map((d) => (
                 <li key={d.stage} className="border-l-2 border-highlight pl-3"><span className="mono">{d.stage}</span> — {d.text}</li>
               ))}
             </ul>

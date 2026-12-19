@@ -26,7 +26,7 @@ function Block({ label, children }) {
   )
 }
 
-/** One page per project: role, team, approach, then the live prototype. */
+/** One page per project, laid out like a short PRD: problem, role, prototype, approach, outcome. */
 export default function CaseStudy({ slug }) {
   const index = projects.findIndex((p) => (p.slug ?? p.prototype) === slug)
   const project = projects[index]
@@ -67,17 +67,29 @@ export default function CaseStudy({ slug }) {
       </header>
 
       <dl className="case__facts">
-        <Fact label="My role">{cs.role}</Fact>
         <Fact label="Team">{cs.team}</Fact>
         <Fact label="Duration">{cs.duration ?? project.period}</Fact>
         <Fact label="Stack">{cs.stack?.join(' · ')}</Fact>
       </dl>
 
-      <Block label="The problem">{cs.problem && <p className="statement-s">{cs.problem}</p>}</Block>
-      <Block label="My ownership">
+      <Block label="Problem statement">{cs.problem && <p className="statement-s">{cs.problem}</p>}</Block>
+      <Block label="My role">
+        {cs.role && <p className="statement-s">{cs.role}</p>}
         {cs.ownership?.length > 0 && <ul className="ticks">{cs.ownership.map((o) => <li key={o}>{o}</li>)}</ul>}
       </Block>
-      <Block label="How I approached it">
+
+      {Prototype && (
+        <Reveal as="section" className="case__proto" aria-label="Interactive prototype">
+          <h2 className="mono case__label">Prototype · try it</h2>
+          <div className="lab case__lab">
+            <Suspense fallback={<p className="mono muted" role="status">Loading prototype…</p>}>
+              <Prototype tab={project.tab} />
+            </Suspense>
+          </div>
+        </Reveal>
+      )}
+
+      <Block label="How I solved it">
         {cs.approach?.length > 0 && (
           <ol className="case__steps">
             {cs.approach.map((s) => (
@@ -93,17 +105,6 @@ export default function CaseStudy({ slug }) {
         {cs.decisions?.length > 0 && <ul className="ticks">{cs.decisions.map((d) => <li key={d}>{d}</li>)}</ul>}
       </Block>
       <Block label="Outcome">{cs.outcome && <p className="statement-s">{cs.outcome}</p>}</Block>
-
-      {Prototype && (
-        <Reveal as="section" className="case__proto" aria-label="Interactive prototype">
-          <h2 className="mono case__label">Try it · interactive prototype</h2>
-          <div className="lab case__lab">
-            <Suspense fallback={<p className="mono muted" role="status">Loading prototype…</p>}>
-              <Prototype tab={project.tab} />
-            </Suspense>
-          </div>
-        </Reveal>
-      )}
 
       <nav className="case__next" aria-label="Next project">
         <a href={workHref(next.slug ?? next.prototype)}>

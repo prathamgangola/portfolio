@@ -381,6 +381,9 @@ ul, ol { list-style: none; }
 .case__steps li h3::before { content: counter(step, decimal-leading-zero) ' '; font-family: var(--font-mono); font-size: 0.6em; color: var(--work-row-open-title-text); }
 .case__proto { padding-top: var(--space-6); border-top: 1px solid var(--work-row-border); }
 .case__proto .case__label { margin-bottom: var(--space-4); }
+/* Grid cells default to min-width:auto, which lets a wide table push past the viewport; let them shrink so the table scrolls in its own wrapper. */
+.case__lab { min-width: 0; }
+.case__lab .grid > * { min-width: 0; }
 .case__next { margin-top: var(--space-8); border-top: 1px solid var(--work-row-border); padding-top: var(--space-5); }
 .case__next a { display: flex; flex-direction: column; gap: var(--space-2); }
 .case__next .display { font-size: var(--fs-statement); transition: transform var(--dur-base) var(--ease-out); }

@@ -36,3 +36,25 @@ test('ink section stays dark in both themes', async ({ page }) => {
   await page.locator('.theme-toggle').click()
   await expect(ink).toHaveCSS('background-color', 'rgb(29, 29, 27)')
 })
+
+test('defaults to light even when the OS prefers dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(241, 238, 232)')
+})
+
+test('an explicit dark choice persists across reloads', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  await page.locator('.theme-toggle').click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})
+
+test('each project has one call to action on the work list', async ({ page }) => {
+  await page.goto('/')
+  for (const row of await page.locator('.work__row').all()) {
+    await expect(row.locator('.work__demo .pill')).toHaveCount(1)
+  }
+})

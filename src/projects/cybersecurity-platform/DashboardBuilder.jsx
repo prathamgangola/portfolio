@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useReducer, useState } from 'react'
 import { Send, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { LabSection } from '../shared/ui'
 import { PERSONAS, WIDGET_CATALOG } from './data'
-import { assistantReply } from './logic'
+import { assistantReply, builderReducer } from './logic'
 
 const SUGGESTIONS = ['Add endpoint health', 'Remove threat alerts', 'Switch to executive', 'Help']
 
@@ -38,26 +38,22 @@ function WidgetPreview({ kind }) {
 
 /** Compose a dashboard from widgets and personas, steered by a scripted assistant. */
 export default function DashboardBuilder() {
-  const [persona, setPersona] = useState(PERSONAS[0].id)
-  const [widgets, setWidgets] = useState(PERSONAS[0].widgets)
+  const [{ persona, widgets, chat }, dispatch] = useReducer(
+    (state, action) => builderReducer(state, action, PERSONAS),
+    {
+      persona: PERSONAS[0].id,
+      widgets: PERSONAS[0].widgets,
+      chat: [{ from: 'bot', text: 'Hi — I can help build this dashboard. Try “add compliance posture”.' }],
+    },
+  )
   const [draft, setDraft] = useState('')
-  const [chat, setChat] = useState([
-    { from: 'bot', text: 'Hi — I can help build this dashboard. Try “add compliance posture”.' },
-  ])
 
-  const choosePersona = (id) => {
-    setPersona(id)
-    setWidgets(PERSONAS.find((p) => p.id === id).widgets)
-  }
+  const choosePersona = (id) => dispatch({ type: 'persona', id })
 
   const send = (text) => {
     if (!text.trim()) return
     const { reply, action } = assistantReply(text, { widgets, catalog: WIDGET_CATALOG, personas: PERSONAS })
-    if (action?.type === 'add') setWidgets((w) => [...w, action.id])
-    if (action?.type === 'remove') setWidgets((w) => w.filter((id) => id !== action.id))
-    if (action?.type === 'clear') setWidgets([])
-    if (action?.type === 'persona') choosePersona(action.id)
-    setChat((c) => [...c, { from: 'user', text }, { from: 'bot', text: reply }])
+    dispatch({ type: 'turn', text, reply, effect: action })
     setDraft('')
   }
 
@@ -84,7 +80,7 @@ export default function DashboardBuilder() {
                   <li key={id} className="border p-4" data-testid="widget">
                     <div className="mb-3 flex items-center justify-between">
                       <span className="mono">{w.label}</span>
-                      <Button size="icon-xs" variant="ghost" aria-label={`Remove ${w.label}`} onClick={() => setWidgets((ws) => ws.filter((x) => x !== id))}><X /></Button>
+                      <Button size="icon-xs" variant="ghost" aria-label={`Remove ${w.label}`} onClick={() => dispatch({ type: 'remove', id })}><X /></Button>
                     </div>
                     <WidgetPreview kind={w.kind} />
                   </li>
@@ -98,7 +94,7 @@ export default function DashboardBuilder() {
           <div className="flex flex-wrap gap-2">
             {available.length === 0 && <span className="text-sm text-muted-foreground">Every widget is on the canvas.</span>}
             {available.map((w) => (
-              <Button key={w.id} size="sm" variant="outline" onClick={() => setWidgets((ws) => [...ws, w.id])}>+ {w.label}</Button>
+              <Button key={w.id} size="sm" variant="outline" onClick={() => dispatch({ type: 'add', id: w.id })}>+ {w.label}</Button>
             ))}
           </div>
         </LabSection>

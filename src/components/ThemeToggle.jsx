@@ -11,16 +11,6 @@ export default function ThemeToggle() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--chrome-theme-color').trim())
   }, [theme])
 
-  // Follow the OS setting until the visitor makes an explicit choice.
-  useEffect(() => {
-    const mq = matchMedia('(prefers-color-scheme: dark)')
-    const onChange = (e) => {
-      if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light')
-    }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-
   const toggle = (e) => {
     const next = theme === 'dark' ? 'light' : 'dark'
     localStorage.setItem('theme', next)

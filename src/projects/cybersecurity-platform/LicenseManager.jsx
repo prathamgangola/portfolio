@@ -88,9 +88,9 @@ export default function LicenseManager() {
                     <Switch checked={l.active} onCheckedChange={(v) => patch(l.id, { active: v })} aria-label={`Active — ${l.client}`} />
                   </TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-2">
                       <Button size="icon-xs" variant="outline" aria-label={`Remove a user from ${l.client}`} onClick={() => patch(l.id, { users: Math.max(0, l.users - 1) })}>−</Button>
-                      <span className="mono w-12 text-center tabular-nums">{l.users}/{l.maxUsers}</span>
+                      <span className="mono min-w-12 shrink-0 whitespace-nowrap px-1 text-center tabular-nums">{l.users}/{l.maxUsers}</span>
                       <Button size="icon-xs" variant="outline" aria-label={`Add a user to ${l.client}`} onClick={() => patch(l.id, { users: l.users + 1 })}>+</Button>
                     </div>
                   </TableCell>
